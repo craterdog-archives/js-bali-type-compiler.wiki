@@ -1,4 +1,9 @@
 ### [Version 1.0.1](https://www.npmjs.com/package/bali-procedure-compiler/v/1.0.1)
+ * Fixed wrong module names in exception declarations.
+ * Moved `compiler.Compiler` and `compiler.Assembler` to top level and removed the `compiler.index.js` file.
+ * Exported the `utilities.bytecode` and `utilities.intrinsics` modules so they can be used by the Bali Nebula™ virtual processor.
+
+### [Version 1.0.1](https://www.npmjs.com/package/bali-procedure-compiler/v/1.0.1)
  * Updated the version of the dependency on the `bali-component-framework` to `1.12.2`.
 
 ### [Version 1.0.0](https://www.npmjs.com/package/bali-procedure-compiler/v/1.0.0)
