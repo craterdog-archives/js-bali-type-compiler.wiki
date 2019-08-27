@@ -1,3 +1,6 @@
+### [Version 1.1.1](https://www.npmjs.com/package/bali-procedure-compiler/v/1.1.1)
+ * Updated the dependencies to the latest version of `bali-component-framework`.
+
 ### [Version 1.1.0](https://www.npmjs.com/package/bali-procedure-compiler/v/1.1.0)
  * Moved the `utilities/Intrinsics` library to the Bali Nebula™ virtual machine package.
  * Now exporting needed `utilities/Bytecode` operations so that the virtual processors can use them.
