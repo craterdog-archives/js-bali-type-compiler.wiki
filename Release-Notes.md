@@ -1,3 +1,6 @@
+### [Version 1.1.3](https://www.npmjs.com/package/bali-procedure-compiler/v/1.1.3)
+ * Updated the dependencies to version `1.14.1` of `bali-component-framework`.
+
 ### [Version 1.1.2](https://www.npmjs.com/package/bali-procedure-compiler/v/1.1.2)
  * Updated the dependencies to version `1.14.0` of `bali-component-framework`.
 
