@@ -1,3 +1,6 @@
+### [Version 1.0.0](https://www.npmjs.com/package/bali-type-compiler/v/1.0.0)
+ * Package name changed and the compiler was updated to work with the latest Bali Nebula™ language grammar changes.
+
 ### [Version 1.1.3](https://www.npmjs.com/package/bali-procedure-compiler/v/1.1.3)
  * Updated the dependencies to version `1.14.1` of `bali-component-framework`.
 
