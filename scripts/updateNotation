@@ -1,0 +1,28 @@
+#!/bin/bash
+
+printf "<img src=\"https://craterdog.com/images/CraterDogLogo.png\" width=\"50%%\">" > Instruction-Notation.md
+
+printf "\n\n### Bali VM Instruction Notation™" >> Instruction-Notation.md
+printf "\nThe follow sections define the formal language specification for the _Bali VM Instruction Notation™_." >> Instruction-Notation.md
+printf "\n * [Document](#Document)" >> Instruction-Notation.md
+printf "\n * [Instructions](#Instructions)" >> Instruction-Notation.md
+printf "\n * [Tokens](#Tokens)" >> Instruction-Notation.md
+
+printf "\n\n#### Document" >> Instruction-Notation.md
+printf "\nThis section defines the rule that is used to define a _document_. For a graphical view of this rule click [here](docs/images/DocumentSyntaxDiagram.jpg)." >> Instruction-Notation.md
+printf '\n\n```' >> Instruction-Notation.md
+tail -n+3 ../js-bali-type-compiler/src/grammar/Document.g4 >> Instruction-Notation.md
+printf '```' >> Instruction-Notation.md
+
+printf "\n\n#### Instructions" >> Instruction-Notation.md
+printf "\nThis section defines the rules that are used to define _instructions_. For a graphical view of these rules click [here](docs/images/InstructionSyntaxDiagrams.jpg)." >> Instruction-Notation.md
+printf '\n\n```' >> Instruction-Notation.md
+tail -n+3 ../js-bali-type-compiler/src/grammar/Instructions.g4 >> Instruction-Notation.md
+printf '```' >> Instruction-Notation.md
+
+printf "\n\n#### Tokens" >> Instruction-Notation.md
+printf "\nThis section defines the rules that are used to define _tokens_. For a graphical view of these rules click [here](docs/images/TokenSyntaxDiagrams.jpg)." >> Instruction-Notation.md
+printf '\n\n```' >> Instruction-Notation.md
+tail -n+2 ../js-bali-type-compiler/src/grammar/Tokens.g4 >> Instruction-Notation.md
+printf '```' >> Instruction-Notation.md
+
