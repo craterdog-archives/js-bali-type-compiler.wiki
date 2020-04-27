@@ -58,7 +58,7 @@ procedures into assembly instructions that will then be turned into bytecode.
     $parameters: [
         $numberOfDisks: [
             $description: "The number of disks."
-            $type: /bali/elements/Number/v1($range: [1..infinity])
+            $type: /bali/elements/Number/v1($range: 1..)
             $default: 5
         ]
     ]
@@ -68,7 +68,7 @@ procedures into assembly instructions that will then be turned into bytecode.
             $type: /bali/collections/Catalog/v1(
                 $keyType: /bali/elements/Symbol/v1
                 $valueType: /bali/collections/Stack/v1(
-                    $itemType: /bali/elements/Number/v1($range: [1..infinity])
+                    $itemType: /bali/elements/Number/v1($range: 1..)
                 )
             )
         ]
@@ -83,30 +83,32 @@ procedures into assembly instructions that will then be turned into bytecode.
         $play: [
             $description: "This procedure causes the game to (re)initialize itself and play the game."
             $result: /bali/collections/Catalog/v1(
-                $keyType: /bali/elements/Number/v1($range: [1..infinity])
+                $keyType: /bali/elements/Number/v1($range: 1..)
                 $valueType: /bali/elements/Text/v1
             )
             $source: {
                 target[$pegs] := [
                     "peg A": [](
                         $type: /bali/collections/Stack/v1(
-                            $itemType: /bali/elements/Number/v1($range: [1..infinity])
+                            $itemType: /bali/elements/Number/v1($range: 1..)
                         )
                     )
                     "peg B": [](
                         $type: /bali/collections/Stack/v1(
-                            $itemType: /bali/elements/Number/v1($range: [1..infinity])
+                            $itemType: /bali/elements/Number/v1($range: 1..)
                         )
                     )
                     "peg C": [](
                         $type: /bali/collections/Stack/v1(
-                            $itemType: /bali/elements/Number/v1($range: [1..infinity])
+                            $itemType: /bali/elements/Number/v1($range: 1..)
                         )
                     )
                 ]
                 target[$steps] := []
-                with each $n in [numberOfDisks..1] do {
+                $n := numberOfDisks
+                while n > 0 do {
                     target[$pegs, "peg A"].push(n)
+                    $n := n - 1
                 }
                 target.moveTower(
                     numberOfDisks
@@ -122,7 +124,7 @@ procedures into assembly instructions that will then be turned into bytecode.
             $parameters: [
                 $height: [
                     $description: "The height of the tower to be moved."
-                    $type: /bali/elements/Number/v1($range: [1..infinity])
+                    $type: /bali/elements/Number/v1($range: 1..)
                 ]
                 $fromPeg: [
                     $description: "The peg from which the disks originate."
