@@ -1,4 +1,5 @@
  * [Project Overview](Home)
- * [Intrinsic Functions](Intrinsic-Functions)
+ * [Instruction Set](Instruction-Set)
  * [Instruction Notation](Instruction-Notation)
+ * [Intrinsic Functions](Intrinsic-Functions)
  * [Release Notes](Release-Notes)
