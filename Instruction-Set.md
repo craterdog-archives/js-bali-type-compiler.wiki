@@ -2,15 +2,15 @@
 
 ### Instruction Set
 The Bali Virtual Machine™ supports an instruction set consisting of eight instructions, each
-with up to four modifiers and an optional operand:
+with four modifiers and an optional operand:
  * [JUMP](#JUMP) - Jump Conditionally
  * [PUSH](#PUSH) - Push onto Stack
- * [POP](#POP) - Pop from Stack
+ * [PULL](#PULL) - PULL from Stack
  * [LOAD](#LOAD) - Load from Environment
- * [STORE](#STORE) - Store to Environment
- * [INVOKE](#INVOKE) - Invoke an Intrinsic Function
+ * [SAVE](#SAVE) - Save to Environment
+ * [DROP](#DROP) - Drop from Environment
+ * [CALL](#CALL) - Call an Intrinsic Function
  * [SEND](#SEND) - Send a Message
- * [HANDLE](#HANDLE) - Handle an Event
 
 The bytecode for each instruction is two bytes (16 bits) long with the bits allocated as
 follows:
@@ -25,7 +25,7 @@ The operand may represent one of the following:
 ### JUMP
 This instruction causes the address of the next instruction to be executed by the virtual
 processor to be changed to the address of the specified label if the value on top of the
-component stack meets a particular condition specified by a modifier. If the condition
+component stack meets a particular condition specified by the modifier. If the condition
 is not met, the address is merely incremented to the next instruction.
 
 #### SKIP INSTRUCTION
@@ -68,7 +68,7 @@ The bytecode for this instruction has the form:
 ```
 
 ### PUSH
-This instruction causes a component (or handler address) that is defined by the modifier
+This instruction causes a component (or handler address) defined by the modifier
 and operand to be pushed onto the component (or handler) stack.
 
 #### PUSH HANDLER label
@@ -100,147 +100,201 @@ operand onto the component stack.  The bytecode for this instruction has the for
   [00111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the argument value
 ```
 
-### POP
+### PULL
 This instruction causes the component (or handler address) that is defined by the modifier
-to be popped of the top of the component (or handler) stack and discarded.
+to be pulled of the top of the component (or handler) stack and optionally used for a
+specific purpose. Note, there is no operand allowed for this instruction.
 
-#### POP HANDLER
-The `POP` instruction with a `HANDLER` modifier pops the handler address that is currently
+#### PULL HANDLER
+The `PULL` instruction with a `HANDLER` modifier pulls the handler address that is currently
 on the handler stack off and discards it.  The bytecode for this instruction has the form:
 ```
   [01000000][00000000]
 ```
 
-#### POP COMPONENT
-The `POP` instruction with a `COMPONENT` modifier pops the component that is currently on
+#### PULL COMPONENT
+The `PULL` instruction with a `COMPONENT` modifier pulls the component that is currently on
 the component stack off and discards it.  The bytecode for this instruction has the form:
 ```
   [01001000][00000000]
+```
+
+#### PULL RESULT
+The `PULL` instruction with a `RESULT` modifier pulls the component that is currently on
+the component stack off and passed it as the result of the calling execution context.  The
+bytecode for this instruction has the form:
+```
+  [01010000][00000000]
+```
+
+#### PULL EXCEPTION
+The `PULL` instruction with a `EXCEPTION` modifier pulls the component that is currently on
+the component stack off and passes it to the exception handler that is currently on top of
+the handler stack.  The bytecode for this instruction has the form:
+```
+  [01011000][00000000]
 ```
 
 ### LOAD
 This instruction causes a component that is defined by the modifier and operand to be
 retrieved and loaded onto the component stack.
 
-#### LOAD VARIABLE variable
-The `LOAD` instruction with a `VARIABLE` modifier loads, onto the component stack, the
-value currently stored in the variable operand.  The bytecode for this instruction has
-the form:
+#### LOAD REGISTER symbol
+The `LOAD` instruction with a `REGISTER` modifier loads, onto the component stack, the
+value currently saved in the register identified by the symbol operand.  The bytecode for
+this instruction has the form:
 ```
-  [01100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
-```
-
-#### LOAD MESSAGE variable
-The `LOAD` instruction with a `MESSAGE` modifier loads, onto the component stack, the
-component currently at the head of the message queue whose name is stored in the variable
-operand.  The bytecode for this instruction has the form:
-```
-  [01101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the queue name
+  [01100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
 ```
 
-#### LOAD DRAFT variable
-The `LOAD` instruction with a `DRAFT` modifier loads, onto the component stack, the draft
-document whose name is stored in the variable operand.  The bytecode for this instruction
-has the form:
-```
-  [01110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the draft document name
-```
-
-#### LOAD DOCUMENT variable
+#### LOAD DOCUMENT symbol
 The `LOAD` instruction with a `DOCUMENT` modifier loads, onto the component stack, the
-document whose name is stored in the variable operand.  The bytecode for this instruction
-has the form:
+document whose name or citation is saved in the register identified by the symbol operand.
+The bytecode for this instruction has the form:
 ```
-  [01111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the committed document name
+  [01101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
 ```
 
-### STORE
-This instruction causes the component that on top of the component stack to be stored in
+#### LOAD CONTRACT symbol
+The `LOAD` instruction with a `CONTRACT` modifier loads, onto the component stack, the
+contract whose name is saved in the register identified by the symbol operand.  The bytecode
+for this instruction has the form:
+```
+  [01110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+```
+
+#### LOAD MESSAGE symbol
+The `LOAD` instruction with a `MESSAGE` modifier loads, onto the component stack, a message
+randomly chosen from the message bag whose name is saved in the register identified by the
+symbol operand.  The bytecode for this instruction has the form:
+```
+  [01111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+```
+
+### SAVE
+This instruction causes the component that is on top of the component stack to be saved in
 the location defined by the modifier and operand.
 
-#### STORE VARIABLE variable
-The `STORE` instruction with a `VARIABLE` modifier removes the component that is currently
-on top of the component stack and stores it in the variable operand.  The bytecode for this
+#### SAVE REGISTER symbol
+The `SAVE` instruction with a `REGISTER` modifier removes the component that is currently
+on top of the component stack and saves it in the register identified by the symbol operand.
+The bytecode for this instruction has the form:
+```
+  [10000xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+```
+
+#### SAVE DOCUMENT symbol
+The `SAVE` instruction with a `DOCUMENT` modifier removes the component that is currently
+on top of the component stack and saves it in the document repository as a document whose
+name or citation is saved in the register identified by the symbol operand.  The bytecode
+for this instruction has the form:
+```
+  [10001xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+```
+
+#### SAVE CONTRACT symbol
+The `SAVE` instruction with a `CONTRACT` modifier removes the component that is currently
+on top of the component stack and saves it in the document repository as a contract whose
+name is saved in the register identified by the symbol operand.  The bytecode for this
 instruction has the form:
 ```
-  [10000xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+  [10010xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
 ```
 
-#### STORE MESSAGE variable
-The `STORE` instruction with a `MESSAGE` modifier removes the component that is currently
-on top of the component stack and adds it to the message queue whose name is stored in the
-variable operand.  The bytecode for this instruction has the form:
+#### SAVE MESSAGE symbol
+The `SAVE` instruction with a `MESSAGE` modifier removes the message that is currently
+on top of the component stack and adds it to the message bag whose name is saved in the
+register identified by the symbol operand.  The bytecode for this instruction has the form:
 ```
-  [10001xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the queue name
-```
-
-#### STORE DRAFT variable
-The `STORE` instruction with a `DRAFT` modifier removes the component that is currently
-on top of the component stack and saves it as a draft document whose name is stored in the
-variable operand.  The bytecode for this instruction has the form:
-```
-  [10010xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the draft document name
+  [10011xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
 ```
 
-#### STORE DOCUMENT variable
-The `STORE` instruction with a `DOCUMENT` modifier removes the component that is currently
-on top of the component stack and saves it as a committed document whose name is stored in
-the variable operand.  The bytecode for this instruction has the form:
+### DROP
+This instruction causes a component that is defined by the modifier and operand to be
+dropped from the environment.
+
+#### DROP REGISTER symbol
+The `DROP` instruction with a `REGISTER` modifier drops the value currently saved in the
+register identified by the symbol operand.  The bytecode for this instruction has the form:
 ```
-  [10011xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the committed document name
+  [10100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
 ```
 
-### INVOKE
-This instruction causes the virtual processor to invoke the intrinsic function defined by
+#### DROP DOCUMENT symbol
+The `DROP` instruction with a `DOCUMENT` modifier drops the document whose citation is saved in
+the register identified by the symbol operand.  The bytecode for this instruction has the form:
+```
+  [10101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+```
+
+#### DROP CONTRACT symbol
+The `DROP` instruction with a `CONTRACT` modifier drops the contract whose name is saved in
+the register identified by the symbol operand.  The bytecode for this instruction has the form:
+```
+  [10110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+```
+
+#### DROP MESSAGE symbol
+The `DROP` instruction with a `MESSAGE` modifier drops, from its message bag, the message
+that is saved in the register identified by the symbol operand.  The bytecode for this
+instruction has the form:
+```
+  [10111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+```
+
+### CALL
+This instruction causes the virtual processor to call the intrinsic function defined by
 the modifier and operand. The result of the function is placed on top of the component
 stack.
 
-#### INVOKE symbol
-The `INVOKE` instruction without a modifier invokes the intrinsic function identified by
+#### CALL symbol
+The `CALL` instruction without a modifier calls the intrinsic function identified by
 the symbol operand. The result of the function is placed on top of the component stack.
 The bytecode for this instruction has the form:
 ```
-  [10100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function
+  [11000xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function
 ```
 
-#### INVOKE symbol WITH 1 ARGUMENT
-The `INVOKE` instruction with the `WITH 1 ARGUMENT` modifier invokes the intrinsic function
+#### CALL symbol WITH 1 ARGUMENT
+The `CALL` instruction with the `WITH 1 ARGUMENT` modifier calls the intrinsic function
 identified by the symbol operand passing the top component on the component stack as the
 argument to the function. The result of the function replaces the argument on top of the
 component stack.  The bytecode for this instruction has the form:
 ```
-  [10101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function
+  [11001xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function
 ```
 
-#### INVOKE symbol WITH 2 ARGUMENTS
-The `INVOKE` instruction with the `WITH 2 ARGUMENTS` modifier invokes the intrinsic function
+#### CALL symbol WITH 2 ARGUMENTS
+The `CALL` instruction with the `WITH 2 ARGUMENTS` modifier calls the intrinsic function
 identified by the symbol operand passing the top two components on the component stack as the
 arguments to the function. The result of the function replaces the arguments on top of the
 component stack.  The bytecode for this instruction has the form:
 ```
-  [10110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function
+  [11010xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function
 ```
 
-#### INVOKE symbol WITH 3 ARGUMENTS
-The `INVOKE` instruction with the `WITH 3 ARGUMENTS` modifier invokes the intrinsic function
+#### CALL symbol WITH 3 ARGUMENTS
+The `CALL` instruction with the `WITH 3 ARGUMENTS` modifier calls the intrinsic function
 identified by the symbol operand passing the top three components on the component stack as
 the arguments to the function. The result of the function replaces the arguments on top of
 the component stack.  The bytecode for this instruction has the form:
 ```
-  [10111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function
+  [11011xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function
 ```
 
 ### SEND
-This instruction causes the virtual processor to send a message to the component defined by
-the modifier and operand. This causes a new execution context to be pushed onto the context
-stack and uses it for the next instruction.
+This instruction causes the virtual processor to send a message with optional arguments to
+the component or document defined by the modifier and operand. If the target is a component
+a new execution context is pushed onto the context stack and used for the next instruction.
+If the target is a document, a new task is created that causes the message to be processed
+by a different processor asynchronously.
 
 #### SEND symbol TO COMPONENT
 The `SEND` instruction with the `TO COMPONENT` modifier sends the message identified by
 the symbol operand to the component that is currently on top of the component stack.
 The bytecode for this instruction has the form:
 ```
-  [11000xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message
+  [11100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message
 ```
 
 #### SEND symbol TO COMPONENT WITH ARGUMENTS
@@ -249,7 +303,7 @@ identified by the symbol operand to the component that is currently on top of th
 passing the list of arguments that is the next component on the component stack.
 The bytecode for this instruction has the form:
 ```
-  [11001xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message
+  [11101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message
 ```
 
 #### SEND symbol TO DOCUMENT
@@ -258,7 +312,7 @@ the symbol operand to the commited document that is named by the component that 
 currently on top of the component stack.  The message will be processed by a different
 virtual processor.  The bytecode for this instruction has the form:
 ```
-  [11010xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message
+  [11110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message
 ```
 
 #### SEND symbol TO DOCUMENT WITH ARGUMENTS
@@ -268,27 +322,5 @@ that is currently on top of the component passing the list of arguments that is 
 component on the component stack.  The message will be processed by a different virtual
 processor.  The bytecode for this instruction has the form:
 ```
-  [11011xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message
+  [11111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message
 ```
-
-### HANDLE
-This instruction causes the virtual processor to transfer the execution of the current
-execution context to an exception handler or to the previous execution context in the
-execution stack.
-
-#### HANDLE EXCEPTION
-The `HANDLE` instruction with the `EXCEPTION` modifier pops the handler address that is
-currently on top of the handler stack and transfers control to that address.
-The bytecode for this instruction has the form:
-```
-  [11100000][00000000]
-```
-
-#### HANDLE RESULT
-The `HANDLE` instruction with the `RESULT` modifier pops the execution context that is
-currently on top of the context stack and transfers control to that context.
-The bytecode for this instruction has the form:
-```
-  [11101000][00000000]
-```
-
