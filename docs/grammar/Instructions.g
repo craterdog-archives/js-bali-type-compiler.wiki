@@ -1,26 +1,25 @@
 grammar Instructions;
 
-document: EOL* instructions EOL* EOF;
-
-instructions: step (EOL step)*;
+instructions: (step EOL)*;
 
 step: label? instruction;
 
-label: EOL? LABEL ':' EOL;
-
-variable: SYMBOL;
+label: EOL LABEL ':' EOL;
 
 instruction:
+    comment |
     skipInstruction |
     jumpInstruction |
     pushInstruction |
-    popInstruction |
+    pullInstruction |
     loadInstruction |
-    storeInstruction |
-    invokeInstruction |
-    sendInstruction |
-    handleInstruction
+    saveInstruction |
+    dropInstruction |
+    callInstruction |
+    sendInstruction
 ;
+
+comment: COMMENT;
 
 // Skip this instruction and continue with the next instruction.
 skipInstruction: 'SKIP' 'INSTRUCTION';
@@ -50,53 +49,57 @@ pushInstruction:
     )
 ;
 
-// Pop the component or handler address that is currently on top of it
-// stack off of it.
-popInstruction:
-    'POP' (
+// Pull whatever is currently on top of the handler or component stack off
+// and either discard it or use it accordingly.
+pullInstruction:
+    'PULL' (
         'HANDLER' |
-        'COMPONENT' {}
+        'COMPONENT' |
+        'RESULT' |
+        'EXCEPTION' {}
     )
 ;
 
-// Load the value from a variable, message queue, draft or document onto
-// the top of the component stack.
+// Load onto the component stack a register value, document, contract or random message from a bag
 loadInstruction:
     'LOAD' (
-        'VARIABLE' |
-        'MESSAGE' |
-        'DRAFT' |
-        'DOCUMENT' {}
-    ) variable
+        'REGISTER' |
+        'DOCUMENT' |
+        'CONTRACT' |
+        'MESSAGE' {}
+    ) SYMBOL
 ;
 
-// Store the value that is on the top of the component stack into the
-// local variable, message queue, draft or document.
-storeInstruction:
-    'STORE' (
-        'VARIABLE' |
-        'MESSAGE' |
-        'DRAFT' |
-        'DOCUMENT' {}
-    ) variable
+// Save the top of the component stack to a register value, document, contract or message bag
+saveInstruction:
+    'SAVE' (
+        'REGISTER' |
+        'DOCUMENT' |
+        'CONTRACT' |
+        'MESSAGE' {}
+    ) SYMBOL
 ;
 
-// Invoke the specified intrinsic function using the [0..3] arguments that
+// Drop a register value, document, contract or message
+dropInstruction:
+    'DROP' (
+        'REGISTER' |
+        'DOCUMENT' |
+        'CONTRACT' |
+        'MESSAGE' {}
+    ) SYMBOL
+;
+
+// Call the specified intrinsic function using the [0..3] arguments that
 // are on the component stack. The resulting value of the invocation
 // replaces the arguments that were on the top of the component stack.
-invokeInstruction:
-    'INVOKE' SYMBOL (
-        'WITH' (
-            '1' 'ARGUMENT' |
-            NUMBER 'ARGUMENTS'
-        )
-    )?
-;
+callInstruction:
+    'CALL' SYMBOL ( 'WITH' ( '1' 'ARGUMENT' | NUMBER 'ARGUMENTS'))?;
 
-// Send a message with an optional list of arguments to the component or
-// committed document name that is on top of the component stack. If the
-// recipient is a named document, a new procedure context containing the
-// message, arguments, and document name is placed on a queue to be executed
+// Send a message with an optional list of arguments to the local component or
+// committed contract whose name is on top of the component stack. If the
+// recipient is a named contract, a new procedure context containing the
+// message, arguments, and contract name is placed in a bag to be executed
 // by the next available processor. Otherwise, the current processor loads the
 // bytecode for the procedure associated with the message defined in the
 // component's type definition into a new procedure context and begins
@@ -105,47 +108,26 @@ invokeInstruction:
 // the component and array of arguments that were on the top of the component
 // stack.
 sendInstruction:
-    'SEND' SYMBOL 'TO' (
-        'COMPONENT' |
-        'DOCUMENT' {}
-    ) ('WITH' 'ARGUMENTS')?
+    'SEND' SYMBOL 'TO' ('COMPONENT' | 'DOCUMENT'{}) ('WITH' 'ARGUMENTS')?
 ;
-
-// Pop the result that is currently on top of the component stack off
-// and return it to the calling procedure as the result.  Or, pop the
-// handler address that is currently on top of the handler stack off
-// and transfer control to the first exception handler at that address.
-handleInstruction:
-    'HANDLE' (
-        'EXCEPTION' |
-        'RESULT' {}
-    )
-;
-
-/* TOKEN RULES
- It's important to remember that tokens are recognized by the
- lexer in the order declared. The longest first matching token
- is returned regardless of how many others might match. Also,
- prefix any tokens that are just used as subtokens with the
- "fragment" keyword.
-*/
 
 LABEL: (NUMBER '.')+ IDENTIFIER;
 
 NUMBER: '1'..'9' ('0'..'9')*;
 
-LITERAL: '`' ('\\`' | CHARACTER)* '`';
+LITERAL: '`' ('\\`' | CHARACTER)*? '`';
 
 SYMBOL: '$' IDENTIFIER ('-' NUMBER)?;
 
 EOL: '\r'? '\n';
 
 // remove white space
-SPACE: ('\t'..'\r' | ' '{});
+SPACE: ('\t'..'\r' | ' ');
+
+COMMENT: '--' CHARACTER* EOL;
 
 fragment
-IDENTIFIER: ('a'..'z'|'A'..'Z'{}) ('a'..'z'|'A'..'Z'|'0'..'9'{})*;
+IDENTIFIER: ('a'..'z'|'A'..'Z') ('a'..'z'|'A'..'Z'|'0'..'9')*;
 
 fragment
 CHARACTER: .;
-
