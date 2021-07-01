@@ -20,7 +20,7 @@ follows:
 The operand may represent one of the following:
  * unused with a value of `0`
  * an index in the range `1..2047`
- * an address in the range `0x1..0x7FF`
+ * an address in the range `0x1..0x7FF` (the value `0x0` is not a valid address)
 
 ### JUMP
 This instruction causes the address of the next instruction to be executed by the virtual
