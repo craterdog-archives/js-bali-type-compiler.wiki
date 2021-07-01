@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.1.0](https://www.npmjs.com/package/bali-type-compiler/v/2.1.0)
+ * Updated the dependencies to the latest stable versions.
+
 ### [Version 2.0.0](https://www.npmjs.com/package/bali-type-compiler/v/2.0.0)
  * This is the first release of `v2` of the compiler. The compiler is ready for general use.
  * It's public interfaces should now be stable, though it is far from bug-free.
