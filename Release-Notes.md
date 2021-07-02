@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.2.0](https://www.npmjs.com/package/bali-type-compiler/v/2.2.0)
+ * Fixed a problem in the instruction set grammar with how comments (notes) are specified.
+
 ### [Version 2.1.0](https://www.npmjs.com/package/bali-type-compiler/v/2.1.0)
  * Updated the dependencies to the latest stable versions.
 
