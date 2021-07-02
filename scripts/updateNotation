@@ -2,8 +2,8 @@
 
 printf "<img src=\"https://craterdog.com/images/CraterDogLogo.png\" width=\"50%%\">" > Instruction-Notation.md
 
-printf "\n\n### Bali VM Instruction Notation™" >> Instruction-Notation.md
-printf "\nThe follow sections define the formal language specification for the _Bali VM Instruction Notation™_." >> Instruction-Notation.md
+printf "\n\n### Bali Virtual Machine Instruction Notation™" >> Instruction-Notation.md
+printf "\nThe follow sections define the formal language specification for the _Bali Virtual Machine Instruction Notation™_." >> Instruction-Notation.md
 printf "\n * [Document](#Document)" >> Instruction-Notation.md
 printf "\n * [Instructions](#Instructions)" >> Instruction-Notation.md
 printf "\n * [Tokens](#Tokens)" >> Instruction-Notation.md
