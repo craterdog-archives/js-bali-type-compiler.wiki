@@ -34,13 +34,13 @@ notarized to prevent changes.
     $description: "
         This class encapsulates a /Tower of Hanoi/ game with three pegs (A, B, and C) and a
         parameterized number of disks. To play the game do the following:
-        
+
          # Initialize a game with 3 disks.
         `$game := [:]($type: /bali/examples/TowerOfHanoi/v1)`
-        
+
          # Play the game.
         `game.play()`
-        
+
         The output should be:
         `
          1. Move top disk on peg A to peg C
@@ -177,7 +177,7 @@ notarized to prevent changes.
                 NOTE --Assign the result as the value of the subcomponent.
                 CALL $setSubcomponent WITH 3 ARGUMENTS
                 PULL COMPONENT
-                
+
                 2.EvaluateStatement:
                 NOTE --Place the recipient and the index of its subcomponent on the stack.
                 PUSH ARGUMENT $target
@@ -186,18 +186,18 @@ notarized to prevent changes.
                 NOTE --Assign the result as the value of the subcomponent.
                 CALL $setSubcomponent WITH 3 ARGUMENTS
                 PULL COMPONENT
-                
+
                 3.EvaluateStatement:
                 PUSH ARGUMENT $numberOfDisks
                 PUSH LITERAL `1`
                 CALL $range WITH 2 ARGUMENTS
                 SAVE REGISTER $disks
-                
+
                 4.WithStatement:
                 LOAD REGISTER $disks
                 SEND $iterator TO COMPONENT
                 SAVE REGISTER $iterator-2
-                
+
                 4.1.ConditionClause:
                 LOAD REGISTER $iterator-2
                 SEND $hasNext TO COMPONENT
@@ -205,7 +205,7 @@ notarized to prevent changes.
                 LOAD REGISTER $iterator-2
                 SEND $next TO COMPONENT
                 SAVE REGISTER $n
-                
+
                 4.1.1.EvaluateStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$pegs`
@@ -219,13 +219,13 @@ notarized to prevent changes.
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $addItem TO COMPONENT WITH ARGUMENTS
                 SAVE REGISTER $result-1
-                
+
                 4.ConditionRepeat:
                 JUMP TO 4.1.ConditionClause
-                
+
                 4.WithStatementDone:
                 SKIP INSTRUCTION
-                
+
                 5.EvaluateStatement:
                 PUSH ARGUMENT $target
                 NOTE --Place a list of the message arguments on the stack.
@@ -241,7 +241,7 @@ notarized to prevent changes.
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $moveTower TO COMPONENT WITH ARGUMENTS
                 SAVE REGISTER $result-1
-                
+
                 6.ReturnStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$steps`
@@ -323,11 +323,11 @@ notarized to prevent changes.
             $instructions: "
                 1.IfStatement:
                 SKIP INSTRUCTION
-                
+
                 1.1.ConditionClause:
                 PUSH ARGUMENT $height
                 JUMP TO 1.IfStatementDone ON FALSE
-                
+
                 1.1.1.EvaluateStatement:
                 PUSH ARGUMENT $target
                 NOTE --Place a list of the message arguments on the stack.
@@ -345,7 +345,7 @@ notarized to prevent changes.
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $moveTower TO COMPONENT WITH ARGUMENTS
                 SAVE REGISTER $result-1
-                
+
                 1.1.2.EvaluateStatement:
                 PUSH ARGUMENT $target
                 NOTE --Place a list of the message arguments on the stack.
@@ -357,7 +357,7 @@ notarized to prevent changes.
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $moveDisk TO COMPONENT WITH ARGUMENTS
                 SAVE REGISTER $result-1
-                
+
                 1.1.3.EvaluateStatement:
                 PUSH ARGUMENT $target
                 NOTE --Place a list of the message arguments on the stack.
@@ -375,7 +375,7 @@ notarized to prevent changes.
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $moveTower TO COMPONENT WITH ARGUMENTS
                 SAVE REGISTER $result-1
-                
+
                 1.IfStatementDone:
                 LOAD REGISTER $result-1
                 PULL RESULT
@@ -437,7 +437,7 @@ notarized to prevent changes.
                 CALL $subcomponent WITH 2 ARGUMENTS
                 SEND $removeItem TO COMPONENT
                 SAVE REGISTER $disk
-                
+
                 2.EvaluateStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$pegs`
@@ -451,7 +451,7 @@ notarized to prevent changes.
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $addItem TO COMPONENT WITH ARGUMENTS
                 SAVE REGISTER $result-1
-                
+
                 3.EvaluateStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$steps`
