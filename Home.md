@@ -26,7 +26,7 @@ for the type compiler.
 ### An Example Type Document
 To whet your appetite, here is a short example of a _compiled_ type document that implements the
 [Tower of Hanoi](https://en.wikipedia.org/wiki/Tower_of_Hanoi) game.  The type compiler has compiled the
-procedures into assembly instructions that was then assembled into bytecode.  The assembly instructions
+procedures into assembly instructions that were then assembled into bytecode.  The assembly instructions
 and bytecode are included in the compiled type definition.  The type definition is also digitally
 notarized to prevent changes.
 ```
