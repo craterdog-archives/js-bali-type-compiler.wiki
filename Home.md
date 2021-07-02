@@ -24,21 +24,20 @@ Minor releases (e.g. v2.x) and emergency bug patches (e.g. v2.x.y) should **neve
 for the type compiler.
 
 ### An Example Type Document
-To whet your appetite, here is a short example of a type document that implements the
-[Tower of Hanoi](https://en.wikipedia.org/wiki/Tower_of_Hanoi) game.  The type compiler will compile the
-procedures into assembly instructions that will then be turned into bytecode.
+To whet your appetite, here is a short example of a _compiled_ type document that implements the
+[Tower of Hanoi](https://en.wikipedia.org/wiki/Tower_of_Hanoi) game.  The type compiler has compiled the
+procedures into assembly instructions that was then assembled into bytecode.  The assembly instructions
+and bytecode are included in the compiled type definition.  The type definition is also digitally
+notarized to prevent changes.
 ```
 [
     $description: "
         This class encapsulates a /Tower of Hanoi/ game with three pegs (A, B, and C) and a
         parameterized number of disks. To play the game do the following:
+        
          # Initialize a game with 3 disks.
-        `
-        $game := [:](
-            $type: /bali/examples/TowerOfHanoi/v1
-            $numberOfDisks: 3
-        )
-        `
+        `$game := [:]($type: /bali/examples/TowerOfHanoi/v1)`
+        
          # Play the game.
         `game.play()`
         
@@ -52,79 +51,254 @@ procedures into assembly instructions that will then be turned into bytecode.
          6. Move top disk on peg B to peg C
          7. Move top disk on peg A to peg C
         `
-    "(
-        $mediatype: "application/bsmd"
-    )
-    $parameters: [
-        $numberOfDisks: [
-            $description: "The number of disks."
-            $type: /bali/elements/Number/v1($range: 1..)
-            $default: 5
-        ]
-    ]
+    "($mediaType: "application/bsmd")
+    $parent: /bali/abstractions/Component/v1
     $attributes: [
         $pegs: [
             $description: "The three pegs (A, B and C) that are used to hold the disks."
             $type: /bali/collections/Catalog/v1(
                 $keyType: /bali/elements/Symbol/v1
-                $valueType: /bali/collections/Stack/v1(
-                    $itemType: /bali/elements/Number/v1($range: 1..)
-                )
+                $valueType: /bali/collections/Stack/v1($itemType: /bali/elements/Number/v1($range: [1..]))
             )
         ]
         $steps: [
             $description: "The steps needed to move the disks."
-            $type: /bali/collections/List/v1(
-                $itemType: /bali/elements/Text/v1
-            )
+            $type: /bali/collections/List/v1($itemType: /bali/elements/Text/v1)
         ]
     ]
-    $procedures: [
+    $methods: [
         $play: [
             $description: "This procedure causes the game to (re)initialize itself and play the game."
-            $result: /bali/collections/Catalog/v1(
-                $keyType: /bali/elements/Number/v1($range: 1..)
+            $parameters: [
+                $numberOfDisks: [
+                    $description: "The number of disks."
+                    $type: /bali/elements/Number/v1($range: [1..])
+                ]
+            ]
+            $type: /bali/collections/Catalog/v1(
+                $keyType: /bali/elements/Number/v1($range: [1..])
                 $valueType: /bali/elements/Text/v1
             )
-            $source: {
+            $procedure: {
                 target[$pegs] := [
-                    "peg A": [](
-                        $type: /bali/collections/Stack/v1(
-                            $itemType: /bali/elements/Number/v1($range: 1..)
-                        )
-                    )
-                    "peg B": [](
-                        $type: /bali/collections/Stack/v1(
-                            $itemType: /bali/elements/Number/v1($range: 1..)
-                        )
-                    )
-                    "peg C": [](
-                        $type: /bali/collections/Stack/v1(
-                            $itemType: /bali/elements/Number/v1($range: 1..)
-                        )
-                    )
+                    "peg A": [ ]($type: /bali/collections/Stack/v1($itemType: /bali/elements/Number/v1($range: [1..])))
+                    "peg B": [ ]($type: /bali/collections/Stack/v1($itemType: /bali/elements/Number/v1($range: [1..])))
+                    "peg C": [ ]($type: /bali/collections/Stack/v1($itemType: /bali/elements/Number/v1($range: [1..])))
                 ]
-                target[$steps] := []
-                $n := numberOfDisks
-                while n > 0 do {
-                    target[$pegs, "peg A"].push(n)
-                    $n := n - 1
+                target[$steps] := [ ]
+                $disks := range(numberOfDisks, 1)
+                with each $n in disks do {
+                    target[$pegs, "peg A"].addItem(n)
                 }
-                target.moveTower(
-                    numberOfDisks
-                    "peg A"
-                    "peg C"
-                    "peg B"
-                )
+                target.moveTower(numberOfDisks, "peg A", "peg C", "peg B")
                 return target[$steps].asCatalog()
             }
+            $instructions: "
+                1.EvaluateStatement:
+                NOTE --Place the recipient and the index of its subcomponent on the stack.
+                PUSH ARGUMENT $target
+                PUSH LITERAL `$pegs`
+                CALL $catalog
+                NOTE --Add an item to the catalog.
+                PUSH LITERAL `"peg A"`
+                NOTE --Place an empty parameterized stack on the stack.
+                PUSH LITERAL `none`
+                NOTE --Place a catalog of the parameters on the stack.
+                CALL $catalog
+                PUSH LITERAL `$type`
+                PUSH LITERAL `/bali/collections/Stack/v1`
+                NOTE --Place a catalog of the parameters on the stack.
+                CALL $catalog
+                PUSH LITERAL `$itemType`
+                PUSH LITERAL `/bali/elements/Number/v1`
+                NOTE --Place a catalog of the parameters on the stack.
+                CALL $catalog
+                PUSH LITERAL `$range`
+                CALL $list
+                NOTE --Add an item to the list.
+                PUSH LITERAL `1..`
+                CALL $addItem WITH 2 ARGUMENTS
+                CALL $setValue WITH 3 ARGUMENTS
+                CALL $setValue WITH 3 ARGUMENTS
+                CALL $setValue WITH 3 ARGUMENTS
+                CALL $stack WITH 2 ARGUMENTS
+                CALL $association WITH 2 ARGUMENTS
+                CALL $addItem WITH 2 ARGUMENTS
+                NOTE --Add another item to the catalog.
+                PUSH LITERAL `"peg B"`
+                NOTE --Place an empty parameterized stack on the stack.
+                PUSH LITERAL `none`
+                NOTE --Place a catalog of the parameters on the stack.
+                CALL $catalog
+                PUSH LITERAL `$type`
+                PUSH LITERAL `/bali/collections/Stack/v1`
+                NOTE --Place a catalog of the parameters on the stack.
+                CALL $catalog
+                PUSH LITERAL `$itemType`
+                PUSH LITERAL `/bali/elements/Number/v1`
+                NOTE --Place a catalog of the parameters on the stack.
+                CALL $catalog
+                PUSH LITERAL `$range`
+                CALL $list
+                NOTE --Add an item to the list.
+                PUSH LITERAL `1..`
+                CALL $addItem WITH 2 ARGUMENTS
+                CALL $setValue WITH 3 ARGUMENTS
+                CALL $setValue WITH 3 ARGUMENTS
+                CALL $setValue WITH 3 ARGUMENTS
+                CALL $stack WITH 2 ARGUMENTS
+                CALL $association WITH 2 ARGUMENTS
+                CALL $addItem WITH 2 ARGUMENTS
+                NOTE --Add another item to the catalog.
+                PUSH LITERAL `"peg C"`
+                NOTE --Place an empty parameterized stack on the stack.
+                PUSH LITERAL `none`
+                NOTE --Place a catalog of the parameters on the stack.
+                CALL $catalog
+                PUSH LITERAL `$type`
+                PUSH LITERAL `/bali/collections/Stack/v1`
+                NOTE --Place a catalog of the parameters on the stack.
+                CALL $catalog
+                PUSH LITERAL `$itemType`
+                PUSH LITERAL `/bali/elements/Number/v1`
+                NOTE --Place a catalog of the parameters on the stack.
+                CALL $catalog
+                PUSH LITERAL `$range`
+                CALL $list
+                NOTE --Add an item to the list.
+                PUSH LITERAL `1..`
+                CALL $addItem WITH 2 ARGUMENTS
+                CALL $setValue WITH 3 ARGUMENTS
+                CALL $setValue WITH 3 ARGUMENTS
+                CALL $setValue WITH 3 ARGUMENTS
+                CALL $stack WITH 2 ARGUMENTS
+                CALL $association WITH 2 ARGUMENTS
+                CALL $addItem WITH 2 ARGUMENTS
+                NOTE --Assign the result as the value of the subcomponent.
+                CALL $setSubcomponent WITH 3 ARGUMENTS
+                PULL COMPONENT
+                
+                2.EvaluateStatement:
+                NOTE --Place the recipient and the index of its subcomponent on the stack.
+                PUSH ARGUMENT $target
+                PUSH LITERAL `$steps`
+                CALL $list
+                NOTE --Assign the result as the value of the subcomponent.
+                CALL $setSubcomponent WITH 3 ARGUMENTS
+                PULL COMPONENT
+                
+                3.EvaluateStatement:
+                PUSH ARGUMENT $numberOfDisks
+                PUSH LITERAL `1`
+                CALL $range WITH 2 ARGUMENTS
+                SAVE REGISTER $disks
+                
+                4.WithStatement:
+                LOAD REGISTER $disks
+                SEND $iterator TO COMPONENT
+                SAVE REGISTER $iterator-2
+                
+                4.1.ConditionClause:
+                LOAD REGISTER $iterator-2
+                SEND $hasNext TO COMPONENT
+                JUMP TO 4.WithStatementDone ON FALSE
+                LOAD REGISTER $iterator-2
+                SEND $next TO COMPONENT
+                SAVE REGISTER $n
+                
+                4.1.1.EvaluateStatement:
+                PUSH ARGUMENT $target
+                PUSH LITERAL `$pegs`
+                CALL $subcomponent WITH 2 ARGUMENTS
+                PUSH LITERAL `"peg A"`
+                CALL $subcomponent WITH 2 ARGUMENTS
+                NOTE --Place a list of the message arguments on the stack.
+                CALL $list
+                LOAD REGISTER $n
+                CALL $addItem WITH 2 ARGUMENTS
+                NOTE --Send the message with its arguments to the recipient.
+                SEND $addItem TO COMPONENT WITH ARGUMENTS
+                SAVE REGISTER $result-1
+                
+                4.ConditionRepeat:
+                JUMP TO 4.1.ConditionClause
+                
+                4.WithStatementDone:
+                SKIP INSTRUCTION
+                
+                5.EvaluateStatement:
+                PUSH ARGUMENT $target
+                NOTE --Place a list of the message arguments on the stack.
+                CALL $list
+                PUSH ARGUMENT $numberOfDisks
+                CALL $addItem WITH 2 ARGUMENTS
+                PUSH LITERAL `"peg A"`
+                CALL $addItem WITH 2 ARGUMENTS
+                PUSH LITERAL `"peg C"`
+                CALL $addItem WITH 2 ARGUMENTS
+                PUSH LITERAL `"peg B"`
+                CALL $addItem WITH 2 ARGUMENTS
+                NOTE --Send the message with its arguments to the recipient.
+                SEND $moveTower TO COMPONENT WITH ARGUMENTS
+                SAVE REGISTER $result-1
+                
+                6.ReturnStatement:
+                PUSH ARGUMENT $target
+                PUSH LITERAL `$steps`
+                CALL $subcomponent WITH 2 ARGUMENTS
+                SEND $asCatalog TO COMPONENT
+                PULL RESULT
+            "($mediaType: "application/basm")
+            $addresses: [
+                "1.EvaluateStatement": 1
+                "2.EvaluateStatement": 63
+                "3.EvaluateStatement": 68
+                "4.WithStatement": 72
+                "4.1.ConditionClause": 75
+                "4.1.1.EvaluateStatement": 81
+                "4.ConditionRepeat": 91
+                "4.WithStatementDone": 92
+                "5.EvaluateStatement": 93
+                "6.ReturnStatement": 105
+            ]
+            $bytecode: '
+                38012807C014280C2804C014280A2801C01428062802C0142808C0512805
+                D001D884D884D884D089D00BD001280D2804C014280A2801C01428062802
+                C0142808C0512805D001D884D884D884D089D00BD001280E2804C014280A
+                2801C01428062802C0142808C0512805D001D884D884D884D089D00BD001
+                D883480038012809C051D883480038022803D06D80016001E00480026002
+                E003185C6002E006800338012807D08B280CD08BC0516003D001E8018004
+                004B00003801C0513802D001280CD001280ED001280DD001E80580043801
+                2809D08BE0025000
+            '(
+                $encoding: $base16
+                $mediaType: "application/bcod"
+            )
+            $arguments: [
+                $target
+                $numberOfDisks
+            ]
+            $variables: [
+                $disks
+                $iterator-2
+                $n
+                $result-1
+            ]($type: /bali/collections/Set/v1)
+            $messages: [
+                $addItem
+                $asCatalog
+                $hasNext
+                $iterator
+                $moveTower
+                $next
+            ]($type: /bali/collections/Set/v1)
         ]
         $moveTower: [
             $description: "This procedure causes the game to move a tower of disks of a certain height from one peg to another peg using a third peg as a buffer."
             $parameters: [
                 $height: [
                     $description: "The height of the tower to be moved."
-                    $type: /bali/elements/Number/v1($range: 1..)
+                    $type: /bali/elements/Number/v1($range: [1..])
                 ]
                 $fromPeg: [
                     $description: "The peg from which the disks originate."
@@ -139,18 +313,103 @@ procedures into assembly instructions that will then be turned into bytecode.
                     $type: /bali/elements/Text/v1
                 ]
             ]
-            $source: {
+            $procedure: {
                 if height then {
                     target.moveTower(height - 1, fromPeg, withPeg, toPeg)
                     target.moveDisk(fromPeg, toPeg)
                     target.moveTower(height - 1, withPeg, toPeg, fromPeg)
                 }
-            }(
-                $height: /bali/elements/Number
-                $fromPeg: /bali/elements/Symbol
-                $toPeg: /bali/elements/Symbol
-                $withPeg: /bali/elements/Symbol
+            }
+            $instructions: "
+                1.IfStatement:
+                SKIP INSTRUCTION
+                
+                1.1.ConditionClause:
+                PUSH ARGUMENT $height
+                JUMP TO 1.IfStatementDone ON FALSE
+                
+                1.1.1.EvaluateStatement:
+                PUSH ARGUMENT $target
+                NOTE --Place a list of the message arguments on the stack.
+                CALL $list
+                PUSH ARGUMENT $height
+                PUSH LITERAL `1`
+                CALL $difference WITH 2 ARGUMENTS
+                CALL $addItem WITH 2 ARGUMENTS
+                PUSH ARGUMENT $fromPeg
+                CALL $addItem WITH 2 ARGUMENTS
+                PUSH ARGUMENT $withPeg
+                CALL $addItem WITH 2 ARGUMENTS
+                PUSH ARGUMENT $toPeg
+                CALL $addItem WITH 2 ARGUMENTS
+                NOTE --Send the message with its arguments to the recipient.
+                SEND $moveTower TO COMPONENT WITH ARGUMENTS
+                SAVE REGISTER $result-1
+                
+                1.1.2.EvaluateStatement:
+                PUSH ARGUMENT $target
+                NOTE --Place a list of the message arguments on the stack.
+                CALL $list
+                PUSH ARGUMENT $fromPeg
+                CALL $addItem WITH 2 ARGUMENTS
+                PUSH ARGUMENT $toPeg
+                CALL $addItem WITH 2 ARGUMENTS
+                NOTE --Send the message with its arguments to the recipient.
+                SEND $moveDisk TO COMPONENT WITH ARGUMENTS
+                SAVE REGISTER $result-1
+                
+                1.1.3.EvaluateStatement:
+                PUSH ARGUMENT $target
+                NOTE --Place a list of the message arguments on the stack.
+                CALL $list
+                PUSH ARGUMENT $height
+                PUSH LITERAL `1`
+                CALL $difference WITH 2 ARGUMENTS
+                CALL $addItem WITH 2 ARGUMENTS
+                PUSH ARGUMENT $withPeg
+                CALL $addItem WITH 2 ARGUMENTS
+                PUSH ARGUMENT $toPeg
+                CALL $addItem WITH 2 ARGUMENTS
+                PUSH ARGUMENT $fromPeg
+                CALL $addItem WITH 2 ARGUMENTS
+                NOTE --Send the message with its arguments to the recipient.
+                SEND $moveTower TO COMPONENT WITH ARGUMENTS
+                SAVE REGISTER $result-1
+                
+                1.IfStatementDone:
+                LOAD REGISTER $result-1
+                PULL RESULT
+            "($mediaType: "application/basm")
+            $addresses: [
+                "1.IfStatement": 1
+                "1.1.ConditionClause": 2
+                "1.1.1.EvaluateStatement": 4
+                "1.1.2.EvaluateStatement": 18
+                "1.1.3.EvaluateStatement": 26
+                "1.IfStatementDone": 40
+            ]
+            $bytecode: '
+                0000380218283801C05138022803D026D0013803D0013805D0013804D001
+                E80280013801C0513803D0013804D001E80180013801C05138022803D026
+                D0013805D0013804D0013803D001E802800160015000
+            '(
+                $encoding: $base16
+                $mediaType: "application/bcod"
             )
+            $arguments: [
+                $target
+                $height
+                $fromPeg
+                $toPeg
+                $withPeg
+            ]
+            $variables: [
+                $result-1
+            ]($type: /bali/collections/Set/v1)
+            $messages: [
+                $moveDisk
+                $moveTower
+            ]($type: /bali/collections/Set/v1)
         ]($access: $private)
         $moveDisk: [
             $description: "This procedure causes the game to move the top disk from one peg to another."
@@ -164,21 +423,95 @@ procedures into assembly instructions that will then be turned into bytecode.
                     $type: /bali/elements/Text/v1
                 ]
             ]
-            $source: {
-                $disk := target[$pegs, fromPeg].pop()
-                target[$pegs, toPeg].push(disk)
-                target[$steps].append(
-                    "Move disk {disk} from {fromPeg} to {toPeg}."
-                )
-            }(
-                $fromPeg: /bali/elements/Symbol
-                $toPeg: /bali/elements/Symbol
+            $procedure: {
+                $disk := target[$pegs, fromPeg].removeItem()
+                target[$pegs, toPeg].addItem(disk)
+                target[$steps].append("Move disk {disk} from {fromPeg} to {toPeg}.")
+            }
+            $instructions: "
+                1.EvaluateStatement:
+                PUSH ARGUMENT $target
+                PUSH LITERAL `$pegs`
+                CALL $subcomponent WITH 2 ARGUMENTS
+                PUSH ARGUMENT $fromPeg
+                CALL $subcomponent WITH 2 ARGUMENTS
+                SEND $removeItem TO COMPONENT
+                SAVE REGISTER $disk
+                
+                2.EvaluateStatement:
+                PUSH ARGUMENT $target
+                PUSH LITERAL `$pegs`
+                CALL $subcomponent WITH 2 ARGUMENTS
+                PUSH ARGUMENT $toPeg
+                CALL $subcomponent WITH 2 ARGUMENTS
+                NOTE --Place a list of the message arguments on the stack.
+                CALL $list
+                LOAD REGISTER $disk
+                CALL $addItem WITH 2 ARGUMENTS
+                NOTE --Send the message with its arguments to the recipient.
+                SEND $addItem TO COMPONENT WITH ARGUMENTS
+                SAVE REGISTER $result-1
+                
+                3.EvaluateStatement:
+                PUSH ARGUMENT $target
+                PUSH LITERAL `$steps`
+                CALL $subcomponent WITH 2 ARGUMENTS
+                NOTE --Place a list of the message arguments on the stack.
+                CALL $list
+                PUSH LITERAL `"Move disk {disk} from {fromPeg} to {toPeg}."`
+                CALL $addItem WITH 2 ARGUMENTS
+                NOTE --Send the message with its arguments to the recipient.
+                SEND $append TO COMPONENT WITH ARGUMENTS
+                SAVE REGISTER $result-1
+                LOAD REGISTER $result-1
+                PULL RESULT
+            "($mediaType: "application/basm")
+            $addresses: [
+                "1.EvaluateStatement": 1
+                "2.EvaluateStatement": 8
+                "3.EvaluateStatement": 18
+            ]
+            $bytecode: '
+                38012807D08B3802D08BE003800138012807D08B3803D08BC0516001D001
+                E801800238012809D08BC051280BD001E802800260025000
+            '(
+                $encoding: $base16
+                $mediaType: "application/bcod"
             )
+            $arguments: [
+                $target
+                $fromPeg
+                $toPeg
+            ]
+            $variables: [
+                $disk
+                $result-1
+            ]($type: /bali/collections/Set/v1)
+            $messages: [
+                $addItem
+                $append
+                $removeItem
+            ]($type: /bali/collections/Set/v1)
         ]($access: $private)
     ]
+    $literals: [
+        /bali/collections/Stack/v1
+        /bali/elements/Number/v1
+        1
+        none
+        1..
+        $itemType
+        $pegs
+        $range
+        $steps
+        $type
+        "Move disk {disk} from {fromPeg} to {toPeg}."
+        "peg A"
+        "peg B"
+        "peg C"
+    ]($type: /bali/collections/Set/v1)
 ](
-    $type: /bali/abstractions/Class/v1
-    $name: /bali/examples/TowerOfHanoi/v1
+    $type: /bali/types/Class/v1
     $tag: #1M9WB8VXAWP8A0T1K3MHWD4ZFBM3MG7T
     $version: v1
     $permissions: /bali/permissions/public/v1
