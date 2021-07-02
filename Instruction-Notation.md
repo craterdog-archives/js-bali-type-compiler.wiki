@@ -17,34 +17,35 @@ document: EOL* instructions EOL* EOF;
 This section defines the rules that are used to define _instructions_. For a graphical view of these rules click [here](docs/images/InstructionSyntaxDiagrams.jpg).
 
 ```
-instructions: (step EOL)*;
+instructions: (instruction EOL)*;
 
-step: label? instruction;
+instruction: label? action;
 
 label: EOL LABEL ':' EOL;
 
-instruction:
-    comment |
-    skipInstruction |
-    jumpInstruction |
-    pushInstruction |
-    pullInstruction |
-    loadInstruction |
-    saveInstruction |
-    dropInstruction |
-    callInstruction |
-    sendInstruction
+action:
+    note |
+    skip |
+    jump |
+    push |
+    pull |
+    load |
+    save |
+    drop |
+    call |
+    send
 ;
 
-comment: COMMENT;
+// Information only, no action occurs
+note: 'NOTE' COMMENT;
 
 // Skip this instruction and continue with the next instruction.
-skipInstruction: 'SKIP' 'INSTRUCTION';
+skip: 'SKIP' 'INSTRUCTION';
 
 // Jump to the address at the label if the value on the component stack
 // matches the condition. Otherwise, continue execution at the next
 // instruction. If there is no condition then jump unconditionally.
-jumpInstruction:
+jump:
     'JUMP' 'TO' LABEL (
         'ON' (
             'NONE' |
@@ -57,7 +58,7 @@ jumpInstruction:
 // Push a literal component, constant or parameter onto the component stack,
 // or push the handler address for the current exception handlers onto the
 // handler stack.
-pushInstruction:
+push:
     'PUSH' (
         'HANDLER' LABEL |
         'LITERAL' LITERAL |
@@ -68,7 +69,7 @@ pushInstruction:
 
 // Pull whatever is currently on top of the handler or component stack off
 // and either discard it or use it accordingly.
-pullInstruction:
+pull:
     'PULL' (
         'HANDLER' |
         'COMPONENT' |
@@ -77,8 +78,8 @@ pullInstruction:
     )
 ;
 
-// Load onto the component stack a register value, message bag, document or contract
-loadInstruction:
+// Load onto the component stack a register value, document, contract or random message from a bag
+load:
     'LOAD' (
         'REGISTER' |
         'DOCUMENT' |
@@ -87,8 +88,8 @@ loadInstruction:
     ) SYMBOL
 ;
 
-// Save the top of the component stack to a register, message bag, document or contract
-saveInstruction:
+// Save the top of the component stack to a register value, document, contract or message bag
+save:
     'SAVE' (
         'REGISTER' |
         'DOCUMENT' |
@@ -97,8 +98,8 @@ saveInstruction:
     ) SYMBOL
 ;
 
-// Drop a register value, message bag, document or contract
-dropInstruction:
+// Drop a register value, document, contract or message
+drop:
     'DROP' (
         'REGISTER' |
         'DOCUMENT' |
@@ -110,14 +111,8 @@ dropInstruction:
 // Call the specified intrinsic function using the [0..3] arguments that
 // are on the component stack. The resulting value of the invocation
 // replaces the arguments that were on the top of the component stack.
-callInstruction:
-    'CALL' SYMBOL (
-        'WITH' (
-            '1' 'ARGUMENT' |
-            NUMBER 'ARGUMENTS'
-        )
-    )?
-;
+call:
+    'CALL' SYMBOL ( 'WITH' ( '1' 'ARGUMENT' | NUMBER 'ARGUMENTS'))?;
 
 // Send a message with an optional list of arguments to the local component or
 // committed contract whose name is on top of the component stack. If the
@@ -130,12 +125,8 @@ callInstruction:
 // new procedure context completes its execution, the resulting value replaces
 // the component and array of arguments that were on the top of the component
 // stack.
-sendInstruction:
-    'SEND' SYMBOL 'TO' (
-        'COMPONENT' ('WITH' 'ARGUMENTS')? |
-        'DOCUMENT' ('WITH' 'ARGUMENTS')?
-    )
-;
+send:
+    'SEND' SYMBOL 'TO' ('COMPONENT' | 'DOCUMENT') ('WITH' 'ARGUMENTS')?;
 ```
 
 #### Tokens
