@@ -6,9 +6,7 @@ be used to compile the procedures defined in a type document into _bytecode_ ass
 such that the bytecode can be run on the
 [Bali Virtual Machine™](https://github.com/craterdog-bali/js-bali-virtual-machine/wiki).  The type compiler
 is built using the
-[_Bali Component Framework™_](https://github.com/craterdog-bali/js-bali-component-framework/wiki). _Note:
-This project is currently being upgraded to version 2 of the component framework and is not yet ready for
-prime-time._
+[_Bali Component Framework™_](https://github.com/craterdog-bali/js-bali-component-framework/wiki).
 
 ![Pyramid](docs/images/BaliPyramid.png)
 
@@ -18,7 +16,7 @@ to describe the attributes that make up documents of that type as well as the me
 document can receive and process using the
 [Bali Virtual Machine™](https://github.com/craterdog-bali/js-bali-virtual-machine/wiki).
 
-Version 2 will be the first stable version of the type compiler. There will likely be some bugs remaining
+Version 2 is the first stable version of the type compiler. There are likely be some bugs remaining
 in the code so watch for _minor releases_ which fix bugs and add functionality, and for _emergency bug patches_.
 Minor releases (e.g. v2.x) and emergency bug patches (e.g. v2.x.y) should **never break** the public interface
 for the type compiler.
@@ -27,8 +25,8 @@ for the type compiler.
 To whet your appetite, here is a short example of a _compiled_ type document that implements the
 [Tower of Hanoi](https://en.wikipedia.org/wiki/Tower_of_Hanoi) game.  The type compiler has compiled the
 procedures into assembly instructions that were then assembled into bytecode.  The assembly instructions
-and bytecode are included in the compiled type definition.  The type definition is also digitally
-notarized to prevent changes.
+and bytecode are included in the compiled type definition.  The type definition is also [digitally
+notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to prevent changes.
 ```
 [
     $description: "
@@ -520,7 +518,7 @@ notarized to prevent changes.
 ```
 
 ### In Summary
-The Bali Type Compiler™ generates bytecode that can be run on the
+The Bali Type Compiler™ generates bytecode for compiled procedures that can be run on the
 [Bali Virtual Machine™](https://github.com/craterdog-bali/js-bali-virtual-machine/wiki).
 
 To dive in deeper on the parts of the type compiler that interest you most, click on links listed in
