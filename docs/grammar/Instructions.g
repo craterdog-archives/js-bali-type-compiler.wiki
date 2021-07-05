@@ -1,10 +1,10 @@
 grammar Instructions;
 
-instructions: (instruction EOL)*;
+instructions: (instruction EOL+)*;
 
 instruction: label? action;
 
-label: EOL LABEL ':' EOL;
+label: LABEL ':' EOL;
 
 action:
     note |
