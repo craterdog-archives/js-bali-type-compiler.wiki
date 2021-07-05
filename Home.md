@@ -222,7 +222,7 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 JUMP TO 4.1.ConditionClause
 
                 4.WithStatementDone:
-                SKIP INSTRUCTION
+                JUMP TO NEXT INSTRUCTION
 
                 5.EvaluateStatement:
                 PUSH ARGUMENT $target
@@ -320,7 +320,7 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
             }
             $instructions: "
                 1.IfStatement:
-                SKIP INSTRUCTION
+                JUMP TO NEXT INSTRUCTION
 
                 1.1.ConditionClause:
                 PUSH ARGUMENT $height

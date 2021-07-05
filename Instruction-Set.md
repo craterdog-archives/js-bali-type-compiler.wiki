@@ -28,7 +28,7 @@ processor to be changed to the address of the specified label if the value on to
 component stack meets a particular condition specified by the modifier. If the condition
 is not met, the address is merely incremented to the next instruction.
 
-#### SKIP INSTRUCTION
+#### JUMP TO NEXT INSTRUCTION
 This is a degenerate version of the `JUMP` instruction. It simply moves on to the next
 instruction. It is used when multiple labels would need to refer to the same address. The
 bytecode for this instruction has the form:
