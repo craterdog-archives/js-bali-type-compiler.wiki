@@ -17,11 +17,11 @@ document: EOL* instructions EOL* EOF;
 This section defines the rules that are used to define _instructions_. For a graphical view of these rules click [here](docs/images/InstructionSyntaxDiagrams.jpg).
 
 ```
-instructions: (instruction EOL)*;
+instructions: (instruction EOL+)*;
 
 instruction: label? action;
 
-label: EOL LABEL ':' EOL;
+label: LABEL ':' EOL;
 
 action:
     note |
