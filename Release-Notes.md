@@ -1,5 +1,9 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.3.0](https://www.npmjs.com/package/bali-type-compiler/v/2.3.0)
+ * Changed the `REGISTER` modifier to `VARIABLE` in the instruction set grammar to be consistent with the
+ virtual machine implementation.
+
 ### [Version 2.2.0](https://www.npmjs.com/package/bali-type-compiler/v/2.2.0)
  * Fixed a problem in the instruction set grammar with how comments (notes) are specified.
 
