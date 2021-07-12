@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.4.0](https://www.npmjs.com/package/bali-type-compiler/v/2.4.0)
+ * Updated the dependencies to the latest version of the js-bali-component-framework project.
+
 ### [Version 2.3.0](https://www.npmjs.com/package/bali-type-compiler/v/2.3.0)
  * Changed the `REGISTER` modifier to `VARIABLE` in the instruction set grammar to be consistent with the
  virtual machine implementation.

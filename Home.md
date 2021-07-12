@@ -93,7 +93,7 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
             }
             $instructions: "
                 1.EvaluateStatement:
-                NOTE --Place the recipient and the index of its subcomponent on the stack.
+                NOTE --Place the recipient and the index of its attribute on the stack.
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$pegs`
                 CALL $catalog
@@ -116,9 +116,9 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 NOTE --Add an item to the list.
                 PUSH LITERAL `1..`
                 CALL $addItem WITH 2 ARGUMENTS
-                CALL $setValue WITH 3 ARGUMENTS
-                CALL $setValue WITH 3 ARGUMENTS
-                CALL $setValue WITH 3 ARGUMENTS
+                CALL $setAttribute WITH 3 ARGUMENTS
+                CALL $setAttribute WITH 3 ARGUMENTS
+                CALL $setAttribute WITH 3 ARGUMENTS
                 CALL $stack WITH 2 ARGUMENTS
                 CALL $association WITH 2 ARGUMENTS
                 CALL $addItem WITH 2 ARGUMENTS
@@ -141,9 +141,9 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 NOTE --Add an item to the list.
                 PUSH LITERAL `1..`
                 CALL $addItem WITH 2 ARGUMENTS
-                CALL $setValue WITH 3 ARGUMENTS
-                CALL $setValue WITH 3 ARGUMENTS
-                CALL $setValue WITH 3 ARGUMENTS
+                CALL $setAttribute WITH 3 ARGUMENTS
+                CALL $setAttribute WITH 3 ARGUMENTS
+                CALL $setAttribute WITH 3 ARGUMENTS
                 CALL $stack WITH 2 ARGUMENTS
                 CALL $association WITH 2 ARGUMENTS
                 CALL $addItem WITH 2 ARGUMENTS
@@ -166,23 +166,23 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 NOTE --Add an item to the list.
                 PUSH LITERAL `1..`
                 CALL $addItem WITH 2 ARGUMENTS
-                CALL $setValue WITH 3 ARGUMENTS
-                CALL $setValue WITH 3 ARGUMENTS
-                CALL $setValue WITH 3 ARGUMENTS
+                CALL $setAttribute WITH 3 ARGUMENTS
+                CALL $setAttribute WITH 3 ARGUMENTS
+                CALL $setAttribute WITH 3 ARGUMENTS
                 CALL $stack WITH 2 ARGUMENTS
                 CALL $association WITH 2 ARGUMENTS
                 CALL $addItem WITH 2 ARGUMENTS
-                NOTE --Assign the result as the value of the subcomponent.
-                CALL $setSubcomponent WITH 3 ARGUMENTS
+                NOTE --Assign the result as the value of the attribute.
+                CALL $setAttribute WITH 3 ARGUMENTS
                 PULL COMPONENT
 
                 2.EvaluateStatement:
-                NOTE --Place the recipient and the index of its subcomponent on the stack.
+                NOTE --Place the recipient and the index of its attribute on the stack.
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$steps`
                 CALL $list
-                NOTE --Assign the result as the value of the subcomponent.
-                CALL $setSubcomponent WITH 3 ARGUMENTS
+                NOTE --Assign the result as the value of the attribute.
+                CALL $setAttribute WITH 3 ARGUMENTS
                 PULL COMPONENT
 
                 3.EvaluateStatement:
@@ -207,9 +207,9 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 4.1.1.EvaluateStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$pegs`
-                CALL $subcomponent WITH 2 ARGUMENTS
+                CALL $attribute WITH 2 ARGUMENTS
                 PUSH LITERAL `"peg A"`
-                CALL $subcomponent WITH 2 ARGUMENTS
+                CALL $attribute WITH 2 ARGUMENTS
                 NOTE --Place a list of the message arguments on the stack.
                 CALL $list
                 LOAD VARIABLE $n
@@ -243,7 +243,7 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 6.ReturnStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$steps`
-                CALL $subcomponent WITH 2 ARGUMENTS
+                CALL $attribute WITH 2 ARGUMENTS
                 SEND $asCatalog TO COMPONENT
                 PULL RESULT
             "($mediaType: "application/basm")
@@ -430,18 +430,18 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 1.EvaluateStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$pegs`
-                CALL $subcomponent WITH 2 ARGUMENTS
+                CALL $attribute WITH 2 ARGUMENTS
                 PUSH ARGUMENT $fromPeg
-                CALL $subcomponent WITH 2 ARGUMENTS
+                CALL $attribute WITH 2 ARGUMENTS
                 SEND $removeItem TO COMPONENT
                 SAVE VARIABLE $disk
 
                 2.EvaluateStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$pegs`
-                CALL $subcomponent WITH 2 ARGUMENTS
+                CALL $attribute WITH 2 ARGUMENTS
                 PUSH ARGUMENT $toPeg
-                CALL $subcomponent WITH 2 ARGUMENTS
+                CALL $attribute WITH 2 ARGUMENTS
                 NOTE --Place a list of the message arguments on the stack.
                 CALL $list
                 LOAD VARIABLE $disk
@@ -453,7 +453,7 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 3.EvaluateStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$steps`
-                CALL $subcomponent WITH 2 ARGUMENTS
+                CALL $attribute WITH 2 ARGUMENTS
                 NOTE --Place a list of the message arguments on the stack.
                 CALL $list
                 PUSH LITERAL `"Move disk {disk} from {fromPeg} to {toPeg}."`
@@ -523,3 +523,5 @@ The Bali Type Compiler™ generates bytecode for compiled procedures that can be
 
 To dive in deeper on the parts of the type compiler that interest you most, click on links listed in
 the side bar in the upper right corner [↗️](Home) of this page.
+
+
