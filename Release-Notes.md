@@ -1,5 +1,9 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.7.0](https://www.npmjs.com/package/bali-type-compiler/v/2.7.0)
+ * Changed the `JUMP TO label ON TRUE` instruction to `JUMP TO label ON EMPTY` to allow detection
+ of an empty stack.
+
 ### [Version 2.5.0](https://www.npmjs.com/package/bali-type-compiler/v/2.5.0)
  * Updated the dependencies to the latest version of the js-bali-component-framework project.
 
