@@ -1,7 +1,7 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
-### [Version 2.8.0](https://www.npmjs.com/package/bali-type-compiler/v/2.8.0)
- * Removed the unused `$target` symbol from the `$arguments` catalog.
+### [Version 2.9.0](https://www.npmjs.com/package/bali-type-compiler/v/2.9.0)
+ * Minor changes to some documentation.
 
 ### [Version 2.7.0](https://www.npmjs.com/package/bali-type-compiler/v/2.7.0)
  * Changed the `JUMP TO label ON TRUE` instruction to `JUMP TO label ON EMPTY` to allow detection
