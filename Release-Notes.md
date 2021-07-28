@@ -1,5 +1,9 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.10.0](https://www.npmjs.com/package/bali-type-compiler/v/2.10.0)
+ * Updated the code to handle the move of `Range` from `Element` to `Structure` and the expansion of its `first`
+ and `last` attributes from `REAL` to `Element`.
+
 ### [Version 2.9.0](https://www.npmjs.com/package/bali-type-compiler/v/2.9.0)
  * Minor changes to some documentation.
 
