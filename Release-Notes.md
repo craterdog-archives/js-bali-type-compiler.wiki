@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.24.0](https://www.npmjs.com/package/bali-type-compiler/v/2.24.0)
+ * Added a `setValue(association, value)` intrinsic function.
+
 ### [Version 2.23.0](https://www.npmjs.com/package/bali-type-compiler/v/2.23.0)
  * Updated the dependencies to version `v2.46.0` of the js-bali-component-framework project.
 
