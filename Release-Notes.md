@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.29.0](https://www.npmjs.com/package/bali-type-compiler/v/2.29.0)
+ * Added a `connector(range)` intrinsic function.
+
 ### [Version 2.28.0](https://www.npmjs.com/package/bali-type-compiler/v/2.28.0)
  * Added a `keys(catalog)` intrinsic function.
 
