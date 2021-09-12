@@ -8,7 +8,7 @@ such that the bytecode can be run on the
 is built using the
 [_Bali Component Framework™_](https://github.com/craterdog-bali/js-bali-component-framework/wiki).
 
-![Pyramid](docs/images/Pyramid.png)
+![Pyramid](docs/images/Pyramid.jpg)
 
 Type documents are defined using
 [Bali Document Notation™](https://github.com/craterdog-bali/js-bali-component-framework/wiki/Document-Notation)
