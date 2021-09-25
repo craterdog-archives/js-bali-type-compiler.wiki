@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.33.0](https://www.npmjs.com/package/bali-type-compiler/v/2.33.0)
+ * Updated the dependencies to version `v2.65.0` of the js-bali-component-framework project.
+
 ### [Version 2.32.0](https://www.npmjs.com/package/bali-type-compiler/v/2.32.0)
  * Updated the dependencies to version `v2.64.0` of the js-bali-component-framework project.
  * Added missing intrinsic function for validVersion.
