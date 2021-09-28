@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.38.0](https://www.npmjs.com/package/bali-type-compiler/v/2.38.0)
+ * Added a `parameters` argument to the `Compiler.compileMethod(type, method, parameters, debug)` method.
+
 ### [Version 2.37.0](https://www.npmjs.com/package/bali-type-compiler/v/2.37.0)
  * Updated the dependencies to version `v2.69.0` of the js-bali-component-framework project.
 
