@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.39.0](https://www.npmjs.com/package/bali-type-compiler/v/2.39.0)
+ * Added `isEnumerable(range)` and `effective(range)` intrinsic functions.
+
 ### [Version 2.38.0](https://www.npmjs.com/package/bali-type-compiler/v/2.38.0)
  * Added a `parameters` argument to the `Compiler.compileMethod(type, method, parameters, debug)` method.
 
