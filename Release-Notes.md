@@ -1,5 +1,9 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.40.0](https://www.npmjs.com/package/bali-type-compiler/v/2.40.0)
+ * Fixed a bug in the `Compiler.compileType()` method where each method was assembled with a potentially
+   incomplete type literals set right after it was compiled.
+
 ### [Version 2.39.0](https://www.npmjs.com/package/bali-type-compiler/v/2.39.0)
  * Added `isEnumerable(range)` and `effective(range)` intrinsic functions.
 
