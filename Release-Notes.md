@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.42.0](https://www.npmjs.com/package/bali-type-compiler/v/2.42.0)
+ * Fixed a bug in the `Compiler.compileType()` method where parameters were not being recognized correctly.
+
 ### [Version 2.41.0](https://www.npmjs.com/package/bali-type-compiler/v/2.41.0)
  * Updated the dependencies to version `v2.70.0` of the js-bali-component-framework project.
 
