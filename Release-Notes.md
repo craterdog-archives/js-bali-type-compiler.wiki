@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.44.0](https://www.npmjs.com/package/bali-type-compiler/v/2.44.0)
+ * Added a call to the `cleanType()` method in the `compileType()` method to get rid of any existing literals.
+
 ### [Version 2.43.0](https://www.npmjs.com/package/bali-type-compiler/v/2.43.0)
  * Updated the dependencies to version `v2.71.0` of the js-bali-component-framework project.
 
