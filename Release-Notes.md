@@ -1,5 +1,13 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.53.0](https://www.npmjs.com/package/bali-type-compiler/v/2.53.0)
+ * Changed the `$messages` type attribute to `$operations` to avoid confusion with the set of messages that
+   are sent within a procedure to trigger the execution of a function or operation.
+ * Enhanced the compiler to handle inherited function and operation definitions when searching for parameters
+   passed into a method.
+ * Added support in the compiler for determining the default values of any parameters that are passed to a
+   method.
+
 ### [Version 2.52.0](https://www.npmjs.com/package/bali-type-compiler/v/2.52.0)
  * Updated the dependencies to version `v2.77.0` of the js-bali-component-framework project.
 
