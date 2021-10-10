@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.54.0](https://www.npmjs.com/package/bali-type-compiler/v/2.54.0)
+ * Fixed bugs in the compiler and assembler where the arguments were being treated as a list instead of a catalog.
+
 ### [Version 2.53.0](https://www.npmjs.com/package/bali-type-compiler/v/2.53.0)
  * Changed the `$messages` type attribute to `$operations` to avoid confusion with the set of messages that
    are sent within a procedure to trigger the execution of a function or operation.
