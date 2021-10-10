@@ -1,5 +1,9 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.55.0](https://www.npmjs.com/package/bali-type-compiler/v/2.55.0)
+ * Added missing `async` and `await` keywords to the `Compiler.compileType()` and `Compiler.compileMethod()`
+   methods.
+
 ### [Version 2.54.0](https://www.npmjs.com/package/bali-type-compiler/v/2.54.0)
  * Fixed bugs in the compiler and assembler where the arguments were being treated as a list instead of a catalog.
 
