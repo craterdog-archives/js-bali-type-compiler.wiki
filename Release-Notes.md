@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.56.0](https://www.npmjs.com/package/bali-type-compiler/v/2.56.0)
+ * Fixed bugs in the search methods in the compiler.
+
 ### [Version 2.55.0](https://www.npmjs.com/package/bali-type-compiler/v/2.55.0)
  * Added missing `async` and `await` keywords to the `Compiler.compileType()` and `Compiler.compileMethod()`
    methods.
