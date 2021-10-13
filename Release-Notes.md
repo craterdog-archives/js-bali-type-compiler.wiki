@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.59.0](https://www.npmjs.com/package/bali-type-compiler/v/2.59.0)
+ * Updated the dependencies to version `v2.80.0` of the js-bali-component-framework project.
+
 ### [Version 2.58.0](https://www.npmjs.com/package/bali-type-compiler/v/2.58.0)
  * Updated the dependencies to version `v2.79.0` of the js-bali-component-framework project.
 
