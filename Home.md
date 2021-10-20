@@ -29,16 +29,17 @@ and bytecode are included in the compiled type definition.  The type definition 
 notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to prevent changes.
 ```
 [
+    $parent: /nebula/abstractions/Component/v1
     $description: "
         This class encapsulates a /Tower of Hanoi/ game with three pegs (A, B, and C) and a
         parameterized number of disks. To play the game do the following:
-
+        
          # Initialize a game with 3 disks.
-        `$game := [:]($type: /bali/examples/TowerOfHanoi/v1)`
-
+        `$game := [:]($type: /nebula/examples/TowerOfHanoi/v1)`
+        
          # Play the game.
         `game.play()`
-
+        
         The output should be:
         `
          1. Move top disk on peg A to peg C
@@ -50,38 +51,109 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
          7. Move top disk on peg A to peg C
         `
     "($mediaType: "application/bsmd")
-    $parent: /bali/abstractions/Component/v1
     $attributes: [
         $pegs: [
-            $description: "The three pegs (A, B and C) that are used to hold the disks."
-            $type: /bali/collections/Catalog/v1(
-                $keyType: /bali/elements/Symbol/v1
-                $valueType: /bali/collections/Stack/v1($itemType: /bali/elements/Number/v1($range: [1..]))
+            $description: "
+                The three pegs (A, B and C) that are used to hold the disks.
+            "($mediaType: "application/bsmd")
+            $type: /nebula/collections/Catalog/v1(
+                $keyType: /nebula/strings/Symbol/v1
+                $valueType: /nebula/collections/Stack/v1($itemType: /nebula/elements/Number/v1($range: [1..]))
             )
-        ]
+        ]($type: /nebula/aspects/Attribute/v1)
         $steps: [
-            $description: "The steps needed to move the disks."
-            $type: /bali/collections/List/v1($itemType: /bali/elements/Text/v1)
-        ]
-    ]
-    $methods: [
+            $description: "
+                The steps needed to move the disks.
+            "($mediaType: "application/bsmd")
+            $type: /nebula/collections/List/v1($itemType: /nebula/strings/Text/v1)
+        ]($type: /nebula/aspects/Attribute/v1)
+    ]($type: /nebula/collections/Catalog/v1($valueType: /nebula/aspects/Attribute/v1))
+    $operations: [
         $play: [
-            $description: "This procedure causes the game to (re)initialize itself and play the game."
+            $description: "
+                This procedure causes the game to (re)initialize itself and play the game.
+            "($mediaType: "application/bsmd")
             $parameters: [
                 $numberOfDisks: [
-                    $description: "The number of disks."
-                    $type: /bali/elements/Number/v1($range: [1..])
-                ]
-            ]
-            $type: /bali/collections/Catalog/v1(
-                $keyType: /bali/elements/Number/v1($range: [1..])
-                $valueType: /bali/elements/Text/v1
+                    $description: "
+                        The number of disks.
+                    "($mediaType: "application/bsmd")
+                    $type: /nebula/elements/Number/v1($range: [1..])
+                ]($type: /nebula/aspects/Parameter/v1)
+            ]($type: /nebula/collections/Catalog/v1($valueType: /nebula/aspects/Parameter/v1))
+            $type: /nebula/collections/Catalog/v1(
+                $keyType: /nebula/elements/Number/v1($range: [1..])
+                $valueType: /nebula/strings/Text/v1
             )
+        ]($type: /nebula/aspects/Operation/v1)
+        $moveTower: [
+            $description: "
+                This procedure causes the game to move a tower of disks of a certain height
+                from one peg to another peg using a third peg as a buffer.
+            "($mediaType: "application/bsmd")
+            $parameters: [
+                $height: [
+                    $description: "
+                        The height of the tower to be moved.
+                    "($mediaType: "application/bsmd")
+                    $type: /nebula/elements/Number/v1($range: [1..])
+                ]($type: /nebula/aspects/Parameter/v1)
+                $fromPeg: [
+                    $description: "
+                        The peg from which the disks originate.
+                    "($mediaType: "application/bsmd")
+                    $type: /nebula/strings/Text/v1
+                ]($type: /nebula/aspects/Parameter/v1)
+                $toPeg: [
+                    $description: "
+                        The peg to which the disks should be moved.
+                    "($mediaType: "application/bsmd")
+                    $type: /nebula/strings/Text/v1
+                ]($type: /nebula/aspects/Parameter/v1)
+                $withPeg: [
+                    $description: "
+                        The peg to use to buffer the disks during the move.
+                    "($mediaType: "application/bsmd")
+                    $type: /nebula/strings/Text/v1
+                ]($type: /nebula/aspects/Parameter/v1)
+            ]($type: /nebula/collections/Catalog/v1($valueType: /nebula/aspects/Parameter/v1))
+        ](
+            $type: /nebula/aspects/Operation/v1
+            $access: $private
+        )
+        $moveDisk: [
+            $description: "
+                This procedure causes the game to move the top disk from one peg to another.
+            "($mediaType: "application/bsmd")
+            $parameters: [
+                $fromPeg: [
+                    $description: "
+                        The peg from which the disk originates.
+                    "($mediaType: "application/bsmd")
+                    $type: /nebula/strings/Text/v1
+                ]($type: /nebula/aspects/Parameter/v1)
+                $toPeg: [
+                    $description: "
+                        The peg to which the disk should be moved.
+                    "($mediaType: "application/bsmd")
+                    $type: /nebula/strings/Text/v1
+                ]($type: /nebula/aspects/Parameter/v1)
+            ]($type: /nebula/collections/Catalog/v1($valueType: /nebula/aspects/Parameter/v1))
+        ](
+            $type: /nebula/aspects/Operation/v1
+            $access: $private
+        )
+    ]($type: /nebula/collections/Catalog/v1($valueType: /nebula/aspects/Operation/v1))
+    $methods: [
+        $play: [
+            $description: "
+                This method implements the `$play` operation defined in this type.
+            "($mediaType: "application/bsmd")
             $procedure: {
                 target[$pegs] := [
-                    "peg A": [ ]($type: /bali/collections/Stack/v1($itemType: /bali/elements/Number/v1($range: [1..])))
-                    "peg B": [ ]($type: /bali/collections/Stack/v1($itemType: /bali/elements/Number/v1($range: [1..])))
-                    "peg C": [ ]($type: /bali/collections/Stack/v1($itemType: /bali/elements/Number/v1($range: [1..])))
+                    "peg A": [ ]($type: /nebula/collections/Stack/v1($itemType: /nebula/elements/Number/v1($range: [1..])))
+                    "peg B": [ ]($type: /nebula/collections/Stack/v1($itemType: /nebula/elements/Number/v1($range: [1..])))
+                    "peg C": [ ]($type: /nebula/collections/Stack/v1($itemType: /nebula/elements/Number/v1($range: [1..])))
                 ]
                 target[$steps] := [ ]
                 $disks := range(numberOfDisks, 1)
@@ -96,106 +168,111 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 NOTE --Place the recipient and the index of its attribute on the stack.
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$pegs`
+                NOTE --Place an empty catalog on the stack.
                 CALL $catalog
                 NOTE --Add an item to the catalog.
                 PUSH LITERAL `"peg A"`
-                NOTE --Place an empty parameterized stack on the stack.
-                PUSH LITERAL `none`
+                NOTE --Place an empty stack on the stack.
                 NOTE --Place a catalog of the parameters on the stack.
                 CALL $catalog
                 PUSH LITERAL `$type`
-                PUSH LITERAL `/bali/collections/Stack/v1`
+                PUSH LITERAL `/nebula/collections/Stack/v1`
                 NOTE --Place a catalog of the parameters on the stack.
                 CALL $catalog
                 PUSH LITERAL `$itemType`
-                PUSH LITERAL `/bali/elements/Number/v1`
+                PUSH LITERAL `/nebula/elements/Number/v1`
                 NOTE --Place a catalog of the parameters on the stack.
                 CALL $catalog
                 PUSH LITERAL `$range`
-                CALL $list
-                NOTE --Add an item to the list.
-                PUSH LITERAL `1..`
-                CALL $addItem WITH 2 ARGUMENTS
+                NOTE --Place a range on the stack.
+                PUSH LITERAL `".."`
+                CALL $range WITH 1 ARGUMENT
+                NOTE --Set the first item in the range.
+                PUSH LITERAL `1`
+                CALL $setFirst WITH 2 ARGUMENTS
                 CALL $setAttribute WITH 3 ARGUMENTS
                 CALL $setAttribute WITH 3 ARGUMENTS
                 CALL $setAttribute WITH 3 ARGUMENTS
-                CALL $stack WITH 2 ARGUMENTS
+                CALL $stack WITH 1 ARGUMENT
                 CALL $association WITH 2 ARGUMENTS
                 CALL $addItem WITH 2 ARGUMENTS
                 NOTE --Add another item to the catalog.
                 PUSH LITERAL `"peg B"`
-                NOTE --Place an empty parameterized stack on the stack.
-                PUSH LITERAL `none`
+                NOTE --Place an empty stack on the stack.
                 NOTE --Place a catalog of the parameters on the stack.
                 CALL $catalog
                 PUSH LITERAL `$type`
-                PUSH LITERAL `/bali/collections/Stack/v1`
+                PUSH LITERAL `/nebula/collections/Stack/v1`
                 NOTE --Place a catalog of the parameters on the stack.
                 CALL $catalog
                 PUSH LITERAL `$itemType`
-                PUSH LITERAL `/bali/elements/Number/v1`
+                PUSH LITERAL `/nebula/elements/Number/v1`
                 NOTE --Place a catalog of the parameters on the stack.
                 CALL $catalog
                 PUSH LITERAL `$range`
-                CALL $list
-                NOTE --Add an item to the list.
-                PUSH LITERAL `1..`
-                CALL $addItem WITH 2 ARGUMENTS
+                NOTE --Place a range on the stack.
+                PUSH LITERAL `".."`
+                CALL $range WITH 1 ARGUMENT
+                NOTE --Set the first item in the range.
+                PUSH LITERAL `1`
+                CALL $setFirst WITH 2 ARGUMENTS
                 CALL $setAttribute WITH 3 ARGUMENTS
                 CALL $setAttribute WITH 3 ARGUMENTS
                 CALL $setAttribute WITH 3 ARGUMENTS
-                CALL $stack WITH 2 ARGUMENTS
+                CALL $stack WITH 1 ARGUMENT
                 CALL $association WITH 2 ARGUMENTS
                 CALL $addItem WITH 2 ARGUMENTS
                 NOTE --Add another item to the catalog.
                 PUSH LITERAL `"peg C"`
-                NOTE --Place an empty parameterized stack on the stack.
-                PUSH LITERAL `none`
+                NOTE --Place an empty stack on the stack.
                 NOTE --Place a catalog of the parameters on the stack.
                 CALL $catalog
                 PUSH LITERAL `$type`
-                PUSH LITERAL `/bali/collections/Stack/v1`
+                PUSH LITERAL `/nebula/collections/Stack/v1`
                 NOTE --Place a catalog of the parameters on the stack.
                 CALL $catalog
                 PUSH LITERAL `$itemType`
-                PUSH LITERAL `/bali/elements/Number/v1`
+                PUSH LITERAL `/nebula/elements/Number/v1`
                 NOTE --Place a catalog of the parameters on the stack.
                 CALL $catalog
                 PUSH LITERAL `$range`
-                CALL $list
-                NOTE --Add an item to the list.
-                PUSH LITERAL `1..`
-                CALL $addItem WITH 2 ARGUMENTS
+                NOTE --Place a range on the stack.
+                PUSH LITERAL `".."`
+                CALL $range WITH 1 ARGUMENT
+                NOTE --Set the first item in the range.
+                PUSH LITERAL `1`
+                CALL $setFirst WITH 2 ARGUMENTS
                 CALL $setAttribute WITH 3 ARGUMENTS
                 CALL $setAttribute WITH 3 ARGUMENTS
                 CALL $setAttribute WITH 3 ARGUMENTS
-                CALL $stack WITH 2 ARGUMENTS
+                CALL $stack WITH 1 ARGUMENT
                 CALL $association WITH 2 ARGUMENTS
                 CALL $addItem WITH 2 ARGUMENTS
                 NOTE --Assign the result as the value of the attribute.
                 CALL $setAttribute WITH 3 ARGUMENTS
                 PULL COMPONENT
-
+                
                 2.EvaluateStatement:
                 NOTE --Place the recipient and the index of its attribute on the stack.
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$steps`
+                NOTE --Place an empty list on the stack.
                 CALL $list
                 NOTE --Assign the result as the value of the attribute.
                 CALL $setAttribute WITH 3 ARGUMENTS
                 PULL COMPONENT
-
+                
                 3.EvaluateStatement:
                 PUSH ARGUMENT $numberOfDisks
                 PUSH LITERAL `1`
                 CALL $range WITH 2 ARGUMENTS
                 SAVE VARIABLE $disks
-
+                
                 4.WithStatement:
                 LOAD VARIABLE $disks
                 SEND $iterator TO COMPONENT
                 SAVE VARIABLE $iterator-2
-
+                
                 4.1.ConditionClause:
                 LOAD VARIABLE $iterator-2
                 SEND $hasNext TO COMPONENT
@@ -203,7 +280,7 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 LOAD VARIABLE $iterator-2
                 SEND $next TO COMPONENT
                 SAVE VARIABLE $n
-
+                
                 4.1.1.EvaluateStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$pegs`
@@ -217,13 +294,13 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $addItem TO COMPONENT WITH ARGUMENTS
                 SAVE VARIABLE $result-1
-
+                
                 4.ConditionRepeat:
                 JUMP TO 4.1.ConditionClause
-
+                
                 4.WithStatementDone:
                 JUMP TO NEXT INSTRUCTION
-
+                
                 5.EvaluateStatement:
                 PUSH ARGUMENT $target
                 NOTE --Place a list of the message arguments on the stack.
@@ -239,7 +316,7 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $moveTower TO COMPONENT WITH ARGUMENTS
                 SAVE VARIABLE $result-1
-
+                
                 6.ReturnStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$steps`
@@ -247,6 +324,37 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 SEND $asCatalog TO COMPONENT
                 PULL RESULT
             "($mediaType: "application/basm")
+            $bytecode: '
+                38012805C012280BC01228082802C01228042803C01228062809C8622801
+                D075D874D874D874C880D009D001280CC01228082802C01228042803C012
+                28062809C8622801D075D874D874D874C880D009D001280DC01228082802
+                C01228042803C01228062809C8622801D075D874D874D874C880D009D001
+                D874480038012807C047D874480038022801D06280016001E00480026002
+                E003185C6002E006800338012805D00A280BD00AC0476003D001E8018004
+                004B00003801C0473802D001280BD001280DD001280CD001E80580043801
+                2807D00AE0025000
+            '(
+                $encoding: $base16
+                $mediaType: "application/bcod"
+            )
+            $arguments: [
+                $target: none
+                $numberOfDisks: none
+            ]
+            $variables: [
+                $disks
+                $iterator-2
+                $n
+                $result-1
+            ]($type: /nebula/collections/Set/v1($itemType: /nebula/strings/Symbol/v1))
+            $messages: [
+                $addItem
+                $asCatalog
+                $hasNext
+                $iterator
+                $moveTower
+                $next
+            ]($type: /nebula/collections/Set/v1($itemType: /nebula/strings/Symbol/v1))
             $addresses: [
                 "1.EvaluateStatement": 1
                 "2.EvaluateStatement": 63
@@ -258,59 +366,12 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 "4.WithStatementDone": 92
                 "5.EvaluateStatement": 93
                 "6.ReturnStatement": 105
-            ]
-            $bytecode: '
-                38012807C014280C2804C014280A2801C01428062802C0142808C0512805
-                D001D884D884D884D089D00BD001280D2804C014280A2801C01428062802
-                C0142808C0512805D001D884D884D884D089D00BD001280E2804C014280A
-                2801C01428062802C0142808C0512805D001D884D884D884D089D00BD001
-                D883480038012809C051D883480038022803D06D80016001E00480026002
-                E003185C6002E006800338012807D08B280CD08BC0516003D001E8018004
-                004B00003801C0513802D001280CD001280ED001280DD001E80580043801
-                2809D08BE0025000
-            '(
-                $encoding: $base16
-                $mediaType: "application/bcod"
-            )
-            $arguments: [
-                $target
-                $numberOfDisks
-            ]
-            $variables: [
-                $disks
-                $iterator-2
-                $n
-                $result-1
-            ]($type: /bali/collections/Set/v1)
-            $messages: [
-                $addItem
-                $asCatalog
-                $hasNext
-                $iterator
-                $moveTower
-                $next
-            ]($type: /bali/collections/Set/v1)
-        ]
+            ]($type: /nebula/collections/Catalog/v1($keyType: /nebula/strings/Text/v1, $valueType: /nebula/interfaces/Discrete/v1))
+        ]($type: /nebula/aspects/Method/v1)
         $moveTower: [
-            $description: "This procedure causes the game to move a tower of disks of a certain height from one peg to another peg using a third peg as a buffer."
-            $parameters: [
-                $height: [
-                    $description: "The height of the tower to be moved."
-                    $type: /bali/elements/Number/v1($range: [1..])
-                ]
-                $fromPeg: [
-                    $description: "The peg from which the disks originate."
-                    $type: /bali/elements/Text/v1
-                ]
-                $toPeg: [
-                    $description: "The peg to which the disks should be moved."
-                    $type: /bali/elements/Text/v1
-                ]
-                $withPeg: [
-                    $description: "The peg to use to buffer the disks during the move."
-                    $type: /bali/elements/Text/v1
-                ]
-            ]
+            $description: "
+                This method implements the `$moveTower` operation defined in this type.
+            "($mediaType: "application/bsmd")
             $procedure: {
                 if height then {
                     target.moveTower(height - 1, fromPeg, withPeg, toPeg)
@@ -321,11 +382,11 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
             $instructions: "
                 1.IfStatement:
                 JUMP TO NEXT INSTRUCTION
-
+                
                 1.1.ConditionClause:
                 PUSH ARGUMENT $height
                 JUMP TO 1.IfStatementDone ON FALSE
-
+                
                 1.1.1.EvaluateStatement:
                 PUSH ARGUMENT $target
                 NOTE --Place a list of the message arguments on the stack.
@@ -343,7 +404,7 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $moveTower TO COMPONENT WITH ARGUMENTS
                 SAVE VARIABLE $result-1
-
+                
                 1.1.2.EvaluateStatement:
                 PUSH ARGUMENT $target
                 NOTE --Place a list of the message arguments on the stack.
@@ -355,7 +416,7 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $moveDisk TO COMPONENT WITH ARGUMENTS
                 SAVE VARIABLE $result-1
-
+                
                 1.1.3.EvaluateStatement:
                 PUSH ARGUMENT $target
                 NOTE --Place a list of the message arguments on the stack.
@@ -373,11 +434,33 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $moveTower TO COMPONENT WITH ARGUMENTS
                 SAVE VARIABLE $result-1
-
+                
                 1.IfStatementDone:
                 LOAD VARIABLE $result-1
                 PULL RESULT
             "($mediaType: "application/basm")
+            $bytecode: '
+                0000380218283801C04738022801D021D0013803D0013805D0013804D001
+                E80280013801C0473803D0013804D001E80180013801C04738022801D021
+                D0013805D0013804D0013803D001E802800160015000
+            '(
+                $encoding: $base16
+                $mediaType: "application/bcod"
+            )
+            $arguments: [
+                $target: none
+                $height: none
+                $fromPeg: none
+                $toPeg: none
+                $withPeg: none
+            ]
+            $variables: [
+                $result-1
+            ]($type: /nebula/collections/Set/v1($itemType: /nebula/strings/Symbol/v1))
+            $messages: [
+                $moveDisk
+                $moveTower
+            ]($type: /nebula/collections/Set/v1($itemType: /nebula/strings/Symbol/v1))
             $addresses: [
                 "1.IfStatement": 1
                 "1.1.ConditionClause": 2
@@ -385,42 +468,12 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 "1.1.2.EvaluateStatement": 18
                 "1.1.3.EvaluateStatement": 26
                 "1.IfStatementDone": 40
-            ]
-            $bytecode: '
-                0000380218283801C05138022803D026D0013803D0013805D0013804D001
-                E80280013801C0513803D0013804D001E80180013801C05138022803D026
-                D0013805D0013804D0013803D001E802800160015000
-            '(
-                $encoding: $base16
-                $mediaType: "application/bcod"
-            )
-            $arguments: [
-                $target
-                $height
-                $fromPeg
-                $toPeg
-                $withPeg
-            ]
-            $variables: [
-                $result-1
-            ]($type: /bali/collections/Set/v1)
-            $messages: [
-                $moveDisk
-                $moveTower
-            ]($type: /bali/collections/Set/v1)
-        ]($access: $private)
+            ]($type: /nebula/collections/Catalog/v1($keyType: /nebula/strings/Text/v1, $valueType: /nebula/interfaces/Discrete/v1))
+        ]($type: /nebula/aspects/Method/v1)
         $moveDisk: [
-            $description: "This procedure causes the game to move the top disk from one peg to another."
-            $parameters: [
-                $fromPeg: [
-                    $description: "The peg from which the disk originates."
-                    $type: /bali/elements/Text/v1
-                ]
-                $toPeg: [
-                    $description: "The peg to which the disk should be moved."
-                    $type: /bali/elements/Text/v1
-                ]
-            ]
+            $description: "
+                This method implements the `$moveDisk` operation defined in this type.
+            "($mediaType: "application/bsmd")
             $procedure: {
                 $disk := target[$pegs, fromPeg].removeItem()
                 target[$pegs, toPeg].addItem(disk)
@@ -435,7 +488,7 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 CALL $attribute WITH 2 ARGUMENTS
                 SEND $removeItem TO COMPONENT
                 SAVE VARIABLE $disk
-
+                
                 2.EvaluateStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$pegs`
@@ -449,7 +502,7 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $addItem TO COMPONENT WITH ARGUMENTS
                 SAVE VARIABLE $result-1
-
+                
                 3.EvaluateStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$steps`
@@ -464,55 +517,54 @@ notarized](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) to pre
                 LOAD VARIABLE $result-1
                 PULL RESULT
             "($mediaType: "application/basm")
-            $addresses: [
-                "1.EvaluateStatement": 1
-                "2.EvaluateStatement": 8
-                "3.EvaluateStatement": 18
-            ]
             $bytecode: '
-                38012807D08B3802D08BE003800138012807D08B3803D08BC0516001D001
-                E801800238012809D08BC051280BD001E802800260025000
+                38012805D00A3802D00AE003800138012805D00A3803D00AC0476001D001
+                E801800238012807D00AC047280AD001E802800260025000
             '(
                 $encoding: $base16
                 $mediaType: "application/bcod"
             )
             $arguments: [
-                $target
-                $fromPeg
-                $toPeg
+                $target: none
+                $fromPeg: none
+                $toPeg: none
             ]
             $variables: [
                 $disk
                 $result-1
-            ]($type: /bali/collections/Set/v1)
+            ]($type: /nebula/collections/Set/v1($itemType: /nebula/strings/Symbol/v1))
             $messages: [
                 $addItem
                 $append
                 $removeItem
-            ]($type: /bali/collections/Set/v1)
-        ]($access: $private)
-    ]
+            ]($type: /nebula/collections/Set/v1($itemType: /nebula/strings/Symbol/v1))
+            $addresses: [
+                "1.EvaluateStatement": 1
+                "2.EvaluateStatement": 8
+                "3.EvaluateStatement": 18
+            ]($type: /nebula/collections/Catalog/v1($keyType: /nebula/strings/Text/v1, $valueType: /nebula/interfaces/Discrete/v1))
+        ]($type: /nebula/aspects/Method/v1)
+    ]($type: /nebula/collections/Catalog/v1($valueType: /nebula/aspects/Method/v1))
     $literals: [
-        /bali/collections/Stack/v1
-        /bali/elements/Number/v1
         1
-        none
-        1..
+        /nebula/collections/Stack/v1
+        /nebula/elements/Number/v1
         $itemType
         $pegs
         $range
         $steps
         $type
+        ".."
         "Move disk {disk} from {fromPeg} to {toPeg}."
         "peg A"
         "peg B"
         "peg C"
-    ]($type: /bali/collections/Set/v1)
+    ]($type: /nebula/collections/Set/v1)
 ](
-    $type: /bali/types/Class/v1
+    $type: /nebula/types/Class/v1
     $tag: #1M9WB8VXAWP8A0T1K3MHWD4ZFBM3MG7T
     $version: v1
-    $permissions: /bali/permissions/public/v1
+    $permissions: /nebula/permissions/public/v1
     $previous: none
 )
 ```
